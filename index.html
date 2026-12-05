@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060a">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -469,20 +470,241 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
   .track,.chips{flex-wrap:wrap;width:auto;justify-content:center}
 }
 </style>
+<style>
+/* ══ 2026-12 v2: Bead Universe OS — 페이지 전체를 가상 전산 시스템처럼 ══ */
+:root{
+  color-scheme:dark;
+  --white:#05060a; --mist:#0b0e16; --ink:#eef1f8; --gray:#9aa3b5; --gray-2:#4d5566; --line:rgb(255 255 255 / .1);
+  --link-gray:#c9cfdb; --blue-text:#8fb3ff; --sky:rgb(79 127 207 / .22); --thread-c:rgb(170 195 255 / .4);
+  --shade:rgb(0 0 0 / .55); --spark:var(--aurora);
+  --hud:#7aa2ff; --cyan:#5eead4; --violet:#a78bfa;
+  --panel:rgb(13 16 26 / .72); --panel-line:rgb(122 162 255 / .16);
+}
+html{background:#05060a}
+body{background:#05060a;color:var(--ink)}
+::selection{background:rgb(122 162 255 / .35)}
+.btn{color:#fff}
+.btn.ghost{color:var(--ink);border-color:rgb(255 255 255 / .28);background:rgb(255 255 255 / .03)}
+.btn.ghost:hover{background:var(--ink);color:#05060a;border-color:var(--ink)}
+
+/* 화면 전체: 주사선 + 가장자리 어둡게 */
+.page::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgb(255 255 255 / .018) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgb(0 0 0 / .45) 100%)}
+
+/* HUD 공통: 모서리 브래킷 */
+.hud{position:relative}
+.hud::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
+  --c:rgb(122 162 255 / .75);--s:14px;
+  background:
+   linear-gradient(var(--c),var(--c)) top left/var(--s) 1px no-repeat,linear-gradient(var(--c),var(--c)) top left/1px var(--s) no-repeat,
+   linear-gradient(var(--c),var(--c)) top right/var(--s) 1px no-repeat,linear-gradient(var(--c),var(--c)) top right/1px var(--s) no-repeat,
+   linear-gradient(var(--c),var(--c)) bottom left/var(--s) 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/1px var(--s) no-repeat,
+   linear-gradient(var(--c),var(--c)) bottom right/var(--s) 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/1px var(--s) no-repeat}
+.mod{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.14em;color:var(--hud);text-transform:uppercase}
+.mod::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.sec-head .mod{margin-bottom:18px}
+
+/* 위 바: 늘 어두운 시스템 바 */
+.topnav,.topnav.dark{background:rgb(5 6 10 / .62);color:var(--ink);border-bottom-color:rgb(122 162 255 / .14)}
+.topnav .tn-brand img{filter:brightness(0) invert(1)}
+.tn-sys{display:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--gray)}
+@media (min-width:1100px){.tn-sys{display:inline-flex;align-items:center;gap:8px}}
+
+/* 부팅 화면 */
+.boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#030409;font-family:var(--mono);color:#9fb6e6;transition:opacity .6s ease,visibility .6s}
+.boot.done{opacity:0;visibility:hidden}
+.boot-in{width:min(560px,86vw);font-size:13px;line-height:1.9}
+.boot-in p{opacity:0;animation:bootIn .25s ease forwards;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.boot-in p b{color:#30d158;font-weight:600}
+.boot-bar{margin-top:16px;height:2px;background:rgb(255 255 255 / .08);overflow:hidden;border-radius:2px}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hud),var(--violet),var(--cyan));animation:bootBar 1.5s ease forwards}
+.boot-skip{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.14em;color:#4d5566}
+@keyframes bootIn{to{opacity:1}}
+@keyframes bootBar{to{width:100%}}
+
+/* ── 첫 화면: 가상 공간 ── */
+.hero{background:#05060a;min-height:100vh;display:flex;align-items:center;padding-block:calc(88px + env(safe-area-inset-top,0px)) 140px}
+@supports (height:1svh){.hero{min-height:100svh}}
+.hero > .band-in{position:relative;z-index:2;width:100%}
+.hero::before{background:radial-gradient(50% 40% at 50% 38%,rgb(79 127 207 / .28),transparent 72%)}
+.vr{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.vr-sky{position:absolute;inset:0;background:
+  radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff6,transparent),radial-gradient(1px 1px at 38% 28%,#fff5,transparent),
+  radial-gradient(1px 1px at 86% 34%,#fff7,transparent),radial-gradient(1px 1px at 22% 44%,#fff4,transparent),radial-gradient(1px 1px at 58% 8%,#fff6,transparent),
+  radial-gradient(1.5px 1.5px at 92% 52%,#9cc0ff,transparent),radial-gradient(1.5px 1.5px at 6% 58%,#a78bfa,transparent)}
+.vr-floor{position:absolute;left:-50%;right:-50%;bottom:-2px;height:56%;transform-origin:50% 100%;transform:perspective(420px) rotateX(62deg);
+  background-image:linear-gradient(rgb(122 162 255 / .55) 1px,transparent 1px),linear-gradient(90deg,rgb(122 162 255 / .55) 1px,transparent 1px);
+  background-size:72px 72px;animation:floor 3.2s linear infinite;
+  -webkit-mask:linear-gradient(0deg,#000 10%,transparent 92%);mask:linear-gradient(0deg,#000 10%,transparent 92%)}
+.vr-horizon{position:absolute;left:0;right:0;bottom:56%;height:2px;background:linear-gradient(90deg,transparent,var(--hud),var(--violet),var(--cyan),transparent);
+  box-shadow:0 0 40px 8px rgb(122 162 255 / .45);opacity:.65}
+@keyframes floor{to{background-position:0 72px}}
+.hero .mark img{width:min(78vw,640px);filter:brightness(1.25) saturate(1.2) drop-shadow(0 0 30px rgb(122 162 255 / .55));animation:hover 7s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-8px)}}
+.hud-line{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--gray);margin-bottom:18px}
+.hud-line span{color:var(--cyan)}
+.hero-live{background:rgb(255 255 255 / .05);border-color:rgb(122 162 255 / .3);color:var(--link-gray);box-shadow:0 0 30px -8px rgb(122 162 255 / .5)}
+.names a{color:#d7dceb}
+.names a:hover{color:#fff;filter:drop-shadow(0 0 10px rgb(122 162 255 / .8))}
+.hero-tag{color:#fff;text-shadow:0 0 40px rgb(122 162 255 / .35)}
+.hero-tag em{font-style:normal;background:var(--aurora);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+.hud-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:40px auto 0;max-width:820px}
+.hud-stats span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gray);padding:9px 14px;border:1px solid rgb(122 162 255 / .18);background:rgb(10 14 24 / .6);border-radius:10px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hud-stats b{color:#fff;font-weight:600;margin-left:6px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gray);text-decoration:none}
+.scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--hud),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* AI 섹션은 이어지는 공간으로 */
+.ai{background:transparent}
+.ai .pane{border-color:var(--panel-line)}
+
+/* ── 가동 중인 시스템 (가상 데이터) ── */
+.sys{margin-top:clamp(96px,11vw,150px)}
+.sys-head{text-align:center;max-width:860px;margin:0 auto}
+.sys-head h3{margin-top:16px;font-size:clamp(32px,4.8vw,60px);font-weight:780;letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.sys-head p{margin-top:14px;color:var(--gray);font-size:clamp(16px,1.8vw,19px);text-wrap:balance}
+.sys-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;max-width:1180px;margin:clamp(40px,5vw,60px) auto 0}
+.sp4{grid-column:span 4}.sp5{grid-column:span 5}.sp6{grid-column:span 6}.sp7{grid-column:span 7}
+@media (max-width:1000px){.sp4,.sp5,.sp6,.sp7{grid-column:span 6}.sys-grid > .pane:last-child{grid-column:1/-1}}
+@media (max-width:700px){.sys-grid{grid-template-columns:minmax(0,1fr)}.sp4,.sp5,.sp6,.sp7{grid-column:auto}}
+.sys-grid .pane{display:flex;flex-direction:column}
+.pb{padding:14px 18px 18px;flex:1}
+.pb-k{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#6b7488;margin-bottom:10px}
+.pb-k em{font-style:normal;color:var(--cyan)}
+.mask{font-family:var(--mono);color:#5b6375;letter-spacing:.04em}
+/* 매출 스트림 */
+.srow{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed rgb(255 255 255 / .06)}
+.srow:last-child{border-bottom:0}
+.srow b{font-size:13.5px;font-weight:600;color:#dfe4ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow svg{width:100%;height:26px;overflow:visible}
+.srow polyline{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;transition:all .6s ease}
+.srow .mask{text-align:right;font-size:12px}
+/* 랭킹 */
+.rank{list-style:none;margin:0;padding:0;position:relative}
+.rank li{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rank .n{font-family:var(--mono);font-size:13px;color:var(--hud);font-weight:600}
+.noimg{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:8px;letter-spacing:.06em;line-height:1.2;text-align:center;color:#4d5566;
+  border:1px dashed rgb(255 255 255 / .14);background:repeating-linear-gradient(135deg,rgb(255 255 255 / .025) 0 6px,transparent 6px 12px)}
+.rank .nm{min-width:0}
+.rank .nm b{display:block;font-size:14px;font-weight:600;color:#e6eaf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .nm span{font-size:11.5px;color:#6b7488}
+.rank .tr{font-family:var(--mono);font-size:11.5px}
+.up{color:#30d158}.dn{color:#ff6b6b}.eq{color:#6b7488}
+/* ERP 스트림 */
+.stream{list-style:none;margin:0;padding:0;height:216px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--mono);font-size:12px;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 30%);mask:linear-gradient(180deg,transparent,#000 30%)}
+.stream li{display:flex;gap:10px;padding:5px 0;animation:lineIn .4s ease both;white-space:nowrap}
+.stream li span:first-child{color:var(--cyan)}
+.stream li span:last-child{color:#aeb6c7;overflow:hidden;text-overflow:ellipsis;font-family:var(--font)}
+/* 리오더 / 광고 막대 */
+.bars{display:flex;flex-direction:column;gap:13px}
+.bar-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:13px}
+.bar-r b{font-weight:600;color:#dfe4ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-r .mask{font-size:11.5px}
+.bar-r .track2{grid-column:1/-1;height:6px;border-radius:6px;background:rgb(255 255 255 / .06);overflow:hidden}
+.bar-r .track2 i{display:block;height:100%;border-radius:6px;width:var(--w,50%);background:linear-gradient(90deg,var(--hud),var(--violet));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-r.warn .track2 i{background:linear-gradient(90deg,#ff6b6b,#febc2e)}
+.tag-w{font-family:var(--mono);font-size:10.5px;padding:1px 7px;border-radius:5px;color:#febc2e;background:rgb(254 188 46 / .1)}
+/* CS 대화 */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:216px;justify-content:flex-end}
+.bub{max-width:86%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.5;animation:lineIn .4s ease both}
+.bub.q{align-self:flex-start;background:rgb(255 255 255 / .06);border-bottom-left-radius:4px;color:#dfe4ef}
+.bub.a{align-self:flex-end;background:linear-gradient(135deg,rgb(79 127 207 / .35),rgb(124 108 240 / .3));border:1px solid rgb(122 162 255 / .3);border-bottom-right-radius:4px;color:#fff}
+.bub.a small{display:block;margin-bottom:4px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--cyan)}
+.typing{display:inline-flex;gap:4px}.typing i{width:5px;height:5px;border-radius:50%;background:#fff;opacity:.4;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:1}}
+/* 스케줄러 */
+.jobs2{list-style:none;margin:0;padding:0;font-size:13px}
+.jobs2 li{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgb(255 255 255 / .06)}
+.jobs2 li:last-child{border-bottom:0}
+.jobs2 .d{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158}
+.jobs2 li.hot .d{background:#febc2e;box-shadow:0 0 8px #febc2e}
+.jobs2 b{font-weight:560;color:#dfe4ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jobs2 .iv{font-family:var(--mono);font-size:11px;color:#6b7488}
+.jobs2 .cd{font-family:var(--mono);font-size:12px;color:var(--cyan);min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.sys-note{margin-top:18px;text-align:center;font-size:13px;color:#6b7488}
+.sys-note b{color:var(--cyan);font-weight:500}
+
+/* ── 회사 소개: 어두운 우주 ── */
+.story-sticky{background:radial-gradient(56% 46% at 50% 40%,rgb(79 127 207 / .25),transparent 72%)}
+.glass{background:rgb(13 16 26 / .72);border:1px solid var(--panel-line);box-shadow:0 30px 90px -30px rgb(0 0 0 / .8),inset 0 1px 0 rgb(255 255 255 / .06)}
+@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))){.glass{background:rgb(13 16 26 / .55)}}
+.glass .kick{font-family:var(--mono);font-size:12px;letter-spacing:.12em;background:var(--aurora);-webkit-background-clip:text;background-clip:text}
+.glass .ai-line{margin-top:16px;padding-top:14px;border-top:1px dashed rgb(122 162 255 / .2);font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--cyan)!important;line-height:1.6!important}
+.pearl{box-shadow:0 0 120px -10px rgb(122 162 255 / .55),0 40px 90px -36px rgb(79 127 207 / .5)}
+.bd .logo{color:#1d1d1f}
+.bd .float{box-shadow:0 0 24px -4px rgb(122 162 255 / .6)}
+.statement .w{color:#3a4152}
+.statement .w.on{color:#fff;text-shadow:0 0 30px rgb(122 162 255 / .35)}
+.figures{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px}
+.figures .num b{background-size:200% 100%;animation:sheen 9s linear infinite}
+@media (max-width:734px){.figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}}
+
+/* ── 브랜드 노드 ── */
+.tile{background:var(--panel);border:1px solid var(--panel-line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tile:hover{box-shadow:0 0 0 1px rgb(122 162 255 / .35),0 30px 80px -30px rgb(79 127 207 / .6)}
+.t-stage{background:radial-gradient(60% 70% at 50% 55%,rgb(122 162 255 / .16),transparent 75%),linear-gradient(180deg,#0a0d16,#070910)}
+.t-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(122 162 255 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(122 162 255 / .08) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.t-stage .t-logo{position:relative;z-index:1;color:#fff;filter:drop-shadow(0 0 18px rgb(122 162 255 / .55))}
+.t-node{position:absolute;top:12px;left:14px;z-index:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#6b7488}
+.t-node::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158;margin-right:7px;vertical-align:1px}
+.t-eye{color:var(--gray)}
+.rail-btn{background:rgb(255 255 255 / .06);color:var(--ink)}
+.rail-btn:hover{background:rgb(255 255 255 / .12)}
+.rail-btn:disabled{background:rgb(255 255 255 / .04)}
+.rail-dots button{background:rgb(255 255 255 / .18)}
+.rail-dots button.on,.rail-dots button[aria-current="true"]{background:var(--hud)}
+
+/* ── 일하는 방식: 파이프라인 모듈 ── */
+.work{background:linear-gradient(180deg,#05060a,#080b13 30%,#05060a)}
+.cards{counter-reset:none}
+.card{background:var(--panel);border:1px solid var(--panel-line)}
+.card .no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;background:var(--aurora);-webkit-background-clip:text;background-clip:text}
+.card .ai-tag{display:inline-flex;align-self:flex-start;margin-top:auto;padding:4px 10px;border-radius:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--cyan);background:rgb(94 234 212 / .08);border:1px solid rgb(94 234 212 / .2)}
+.card.card-ai{background:linear-gradient(160deg,rgb(79 127 207 / .25),rgb(124 108 240 / .18) 50%,var(--panel));border-color:rgb(122 162 255 / .4)}
+
+/* ── 채용 ── */
+.job a{background:var(--panel);border:1px solid var(--panel-line)}
+.job a:hover{background:rgb(20 25 40 / .9);box-shadow:0 0 0 1px rgb(122 162 255 / .35),0 20px 50px -20px rgb(79 127 207 / .5)}
+.job-meta span{background:rgb(255 255 255 / .04);border-color:rgb(255 255 255 / .12)}
+.job a:hover .job-meta span{background:rgb(255 255 255 / .08)}
+.job-go{background:linear-gradient(100deg,#4f7fcf,#7c6cf0)}
+.jobs-empty{background:var(--panel)}
+
+/* ── 아래 ── */
+.foot{background:#030409;border-top-color:rgb(122 162 255 / .14);color:#6b7488}
+.foot a{color:#9aa3b5}
+.foot-brands b{color:var(--ink)}
+.foot-sys{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#4d5566}
+.foot-sys span{color:#30d158}
+
+@media (prefers-reduced-motion:reduce){
+  .vr-floor,.hero .mark img,.scroll-cue::after,.figures .num b,.typing i{animation:none}
+  .boot{display:none}
+}
+</style>
 </head>
 <body>
 
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-in" id="boot-in"></div><p class="boot-skip">CLICK TO SKIP</p></div>
 <div class="page" lang="ko">
 
 <nav class="topnav" id="topnav" aria-label="사이트 메뉴">
   <a class="tn-brand" href="#top"><img src="symbol.svg" alt="" width="1304" height="650">Bead Universe</a>
-  <div class="tn-links"><a href="#ai">AI</a><a href="#about">회사 소개</a><a href="#brands">브랜드</a><a href="#careers">채용</a><a class="tn-ai" href="/office/ad/">AI 오피스</a></div>
+  <span class="tn-sys"><span class="live"></span>SYS ONLINE · <span id="tn-clock">--:--:--</span> KST</span>
+  <div class="tn-links"><a href="#ai">AI</a><a href="#systems">시스템</a><a href="#about">회사 소개</a><a href="#brands">브랜드</a><a href="#careers">채용</a><a class="tn-ai" href="#systems">LIVE</a></div>
 </nav>
 
 <main>
 
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="vr" aria-hidden="true"><div class="vr-sky"></div><div class="vr-horizon"></div><div class="vr-floor"></div></div>
   <div class="band-in">
+    <p class="hud-line">BEAD UNIVERSE OS · v2026.12 · <span id="hero-clock">--:--:--</span> KST</p>
     <a class="hero-live" href="#ai"><span class="live"></span>지금 <b>AI 직원 15명</b>이 근무 중</a>
     <h1 class="mark" id="hero-title"><img src="symbol.svg" alt="Bead Universe" width="1304" height="650"></h1>
     <nav class="names" aria-label="브랜드 바로가기">
@@ -494,14 +716,16 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
       <a href="#t-akoihaus" aria-label="Akoi Haus"><span class="logo lg-akoihaus" style="--ar:5.91;--lh:26px"></span></a>
       <a href="#t-produktepr" aria-label="Produktepr"><span class="logo lg-produktepr" style="--ar:5.238;--lh:28px"></span></a>
     </nav>
-    <p class="hero-tag">일곱 개의 브랜드, 하나의 세계관.</p>
-    <p class="hero-sub">주얼리, 가방, 리빙 브랜드를 직접 기획하고, AI로 운영합니다.</p>
+    <p class="hero-tag">일곱 개의 브랜드,<br><em>하나의 AI 운영체제.</em></p>
+    <p class="hero-sub">주얼리 · 가방 · 리빙 브랜드를 직접 기획하고, 직접 만든 AI 시스템으로 24시간 운영합니다.</p>
     <div class="cta">
-      <a class="btn ai-btn" href="#ai">AI 운영 보기</a>
+      <a class="btn ai-btn" href="#ai">시스템 접속하기</a>
       <a class="btn ghost" href="#brands">브랜드 보기</a>
       <a class="btn ghost" href="#careers">채용 공고</a>
     </div>
+    <div class="hud-stats" aria-label="시스템 상태"><span>AGENTS ONLINE<b>15/15</b></span><span>AUTOMATIONS<b>80+</b></span><span>UPTIME<b>24/7</b></span><span>BRAND NODES<b>7</b></span></div>
   </div>
+  <a class="scroll-cue" href="#ai">ENTER</a>
 </section>
 
 
@@ -509,6 +733,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
   <div class="ai-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="ai-grid"></div></div>
   <div class="band-in">
     <header class="ai-head">
+      <p class="mod">01 · AI Core</p><br>
       <p class="ai-chip"><span class="live"></span>AI-NATIVE COMPANY · 24/7 RUNNING</p>
       <h2 id="ai-title"><span class="aurora">우리는 AI에<br>진심입니다.</span></h2>
       <p class="ai-lead">반복되는 일은 <b>직접 만든 AI 직원 15명</b>이 24시간 나눠 맡고, 사람은 판단과 창작에 집중합니다. 일곱 브랜드의 매출 · 재고 · 발주 · 광고 · CS가 <b>하나의 AI 오피스</b>에서 돌아갑니다.</p>
@@ -544,13 +769,29 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </div>
   </div>
 
-  <div class="shots-wrap">
-    <h3>모두 직접 만든 사내 시스템.</h3>
-    <p>화면 37개, 9개 팀이 매일 쓰는 실제 화면이에요. 숫자와 이름만 가렸어요.</p>
-    <div class="shots"><div class="shots-tilt">
-      <div class="track"><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 오피스 홈</span></div><img src="office/ad/img/home.jpg" alt="오피스 홈 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>오피스 홈<span>광고 성과 · 재고 경보 · 입고 현황을 한 화면에</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · AI 직원 오피스</span></div><img src="office/ad/img/agents.jpg" alt="AI 직원 오피스 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>AI 직원 오피스<span>팀별 책상에서 일하는 AI 직원을 실시간으로</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 말로 일 시키기</span></div><img src="office/ad/img/agents-chat.jpg" alt="말로 일 시키기 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>말로 일 시키기<span>검수 · 요약 · 이슈 확인을 대화로</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 재고 ERP</span></div><img src="office/ad/img/erp.jpg" alt="재고 ERP 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>재고 ERP<span>송장이 나가면 5분 안에 빠지는 재고 장부</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 실시간 매출</span></div><img src="office/ad/img/mkt.jpg" alt="실시간 매출 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>실시간 매출<span>7개 브랜드 자사몰 매출을 오늘 · 어제로</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · CS 에이전트 학습</span></div><img src="office/ad/img/csagent.jpg" alt="CS 에이전트 학습 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>CS 에이전트 학습<span>고객 질문과 답을 배워 가는 상담 AI</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 오피스 홈</span></div><img src="office/ad/img/home.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>오피스 홈<span>광고 성과 · 재고 경보 · 입고 현황을 한 화면에</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · AI 직원 오피스</span></div><img src="office/ad/img/agents.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>AI 직원 오피스<span>팀별 책상에서 일하는 AI 직원을 실시간으로</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 말로 일 시키기</span></div><img src="office/ad/img/agents-chat.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>말로 일 시키기<span>검수 · 요약 · 이슈 확인을 대화로</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 재고 ERP</span></div><img src="office/ad/img/erp.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>재고 ERP<span>송장이 나가면 5분 안에 빠지는 재고 장부</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 실시간 매출</span></div><img src="office/ad/img/mkt.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>실시간 매출<span>7개 브랜드 자사몰 매출을 오늘 · 어제로</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · CS 에이전트 학습</span></div><img src="office/ad/img/csagent.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>CS 에이전트 학습<span>고객 질문과 답을 배워 가는 상담 AI</span></figcaption></figure></div>
-      <div class="track rev"><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 주얼리 광고 라이브러리</span></div><img src="office/ad/img/adlib.jpg" alt="주얼리 광고 라이브러리 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>주얼리 광고 라이브러리<span>잘 나가는 광고를 매일 모아 AI가 점수로</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 컨텐츠 스튜디오</span></div><img src="office/ad/img/studio.jpg" alt="컨텐츠 스튜디오 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>컨텐츠 스튜디오<span>릴스 · 스토리 광고를 템플릿으로 대량 제작</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 브랜드 리포트</span></div><img src="office/ad/img/report.jpg" alt="브랜드 리포트 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>브랜드 리포트<span>어제 장사를 AI가 한 문단으로 요약</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 견적서 AI</span></div><img src="office/ad/img/quote.jpg" alt="견적서 AI 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>견적서 AI<span>끌어다 놓으면 업체 · 품목 · 금액을 정리</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 카카오톡 상담</span></div><img src="office/ad/img/cs.jpg" alt="카카오톡 상담 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>카카오톡 상담<span>AI 에이전트가 답을 먼저 준비</span></figcaption></figure><figure class="shot"><div class="pane-bar"><i></i><i></i><i></i><span>office · 기획전 캘린더</span></div><img src="office/ad/img/md.jpg" alt="기획전 캘린더 화면" width="1200" height="750" loading="lazy" decoding="async"><figcaption>기획전 캘린더<span>플랫폼 메일에서 읽어 자동으로 채움</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 주얼리 광고 라이브러리</span></div><img src="office/ad/img/adlib.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>주얼리 광고 라이브러리<span>잘 나가는 광고를 매일 모아 AI가 점수로</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 컨텐츠 스튜디오</span></div><img src="office/ad/img/studio.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>컨텐츠 스튜디오<span>릴스 · 스토리 광고를 템플릿으로 대량 제작</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 브랜드 리포트</span></div><img src="office/ad/img/report.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>브랜드 리포트<span>어제 장사를 AI가 한 문단으로 요약</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 견적서 AI</span></div><img src="office/ad/img/quote.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>견적서 AI<span>끌어다 놓으면 업체 · 품목 · 금액을 정리</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 카카오톡 상담</span></div><img src="office/ad/img/cs.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>카카오톡 상담<span>AI 에이전트가 답을 먼저 준비</span></figcaption></figure><figure class="shot" aria-hidden="true"><div class="pane-bar"><i></i><i></i><i></i><span>office · 기획전 캘린더</span></div><img src="office/ad/img/md.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"><figcaption>기획전 캘린더<span>플랫폼 메일에서 읽어 자동으로 채움</span></figcaption></figure></div>
-    </div></div>
+  <div class="band-in sys" id="systems">
+    <header class="sys-head">
+      <p class="mod">02 · Live Systems</p>
+      <h3>지금 이 순간에도<br>돌아가는 시스템.</h3>
+      <p>매출 수집부터 재고 장부, 광고 분석, 고객 상담까지. 사람이 퇴근한 뒤에도 멈추지 않아요.</p>
+    </header>
+    <div class="sys-grid">
+      <div class="pane hud sp7"><div class="pane-bar"><i></i><i></i><i></i><span>sales.stream · 브랜드별 매출 수집</span><em><span class="live"></span>SYNC</em></div>
+        <div class="pb"><div class="pb-k"><span>BRAND NODE</span><span>매 5분 자동 수집 · <em id="sync-ago">방금</em></span></div><div id="sales"></div></div></div>
+      <div class="pane hud sp5"><div class="pane-bar"><i></i><i></i><i></i><span>ranking.live · 판매 순위</span><em>AUTO</em></div>
+        <div class="pb"><div class="pb-k"><span>TOP 5</span><span>가상 상품명 · 가격 비공개</span></div><ol class="rank" id="rank"></ol></div></div>
+      <div class="pane hud sp4"><div class="pane-bar"><i></i><i></i><i></i><span>erp.ledger · 재고 장부</span><em><span class="live"></span>LIVE</em></div>
+        <div class="pb"><div class="pb-k"><span>송장 → 재고</span><span>5분 안에 반영</span></div><ol class="stream" id="erp"></ol></div></div>
+      <div class="pane hud sp4"><div class="pane-bar"><i></i><i></i><i></i><span>reorder.alert · 리오더 경보</span><em>AI</em></div>
+        <div class="pb"><div class="pb-k"><span>품절 예측</span><span>팔리는 속도로 계산</span></div><div class="bars" id="reorder"></div></div></div>
+      <div class="pane hud sp4"><div class="pane-bar"><i></i><i></i><i></i><span>ads.monitor · 광고 효율</span><em>AUTO</em></div>
+        <div class="pb"><div class="pb-k"><span>META ADS</span><span>ROAS 매일 자동</span></div><div class="bars" id="ads"></div></div></div>
+      <div class="pane hud sp6"><div class="pane-bar"><i></i><i></i><i></i><span>cs.agent · 상담 초안</span><em>AI</em></div>
+        <div class="pb"><div class="pb-k"><span>카카오톡 채널 7개</span><span>사람이 확인 후 발송</span></div><div class="chat" id="chat"></div></div></div>
+      <div class="pane hud sp6"><div class="pane-bar"><i></i><i></i><i></i><span>scheduler · 자동 업무 대기열</span><em><span class="live"></span>RUNNING</em></div>
+        <div class="pb"><div class="pb-k"><span>JOB</span><span>다음 실행까지</span></div><ul class="jobs2" id="jobs2"></ul></div></div>
+    </div>
+    <p class="sys-note"><b>SECURITY</b> · 보안을 위해 상품명은 가상의 이름으로 바꾸고, 가격 · 매출 숫자와 상품 사진은 가렸어요.</p>
   </div>
 
   <div class="chips-wrap">
@@ -559,14 +800,15 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
   </div>
 
   <div class="band-in ai-cta">
-    <a class="btn ai-btn" href="/office/ad/">AI 오피스 둘러보기</a>
-    <a class="btn ghost" href="/office/ad/demo/">체험판 열어보기</a>
+    <a class="btn ai-btn" href="#careers">이 시스템에 합류하기</a>
+    <a class="btn ghost" href="#brands">브랜드 노드 보기</a>
   </div>
 </section>
 
 <section class="story" id="about" aria-labelledby="about-title">
   <div class="band-in">
     <header class="sec-head story-head">
+      <p class="mod">03 · Origin</p>
       <p class="label">회사 소개</p>
       <h2 id="about-title">이름에 담은 세계관.</h2>
       <p>Bead와 Universe, 두 단어로 비드유니버스를 소개합니다.</p>
@@ -589,19 +831,22 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </div>
     <div class="story-cards">
       <article class="glass">
-        <p class="kick">Bead · 구슬</p>
+        <p class="kick">NODE.01 — BEAD · 구슬</p>
         <h3>작은 구슬 하나도<br>완전한 원입니다.</h3>
         <p>비드(Bead)는 구슬입니다. 작지만 처음과 끝이 맞닿아 있는, 그 자체로 완전한 형태입니다. 비드유니버스의 브랜드도 분명한 취향과 고유한 이야기를 가진 구슬 하나에서 시작합니다.</p>
+        <p class="ai-line">› 브랜드 하나하나가 AI 시스템의 독립된 노드로 움직여요.</p>
       </article>
       <article class="glass">
-        <p class="kick">Circle · 하나의 원형</p>
+        <p class="kick">NODE.02 — CIRCLE · 하나의 원형</p>
         <h3>구슬이 꿰어지면<br>하나의 원이 됩니다.</h3>
         <p>서로 다른 일곱 개의 구슬이 한 줄의 실에 꿰어져 원을 이룹니다. 기획과 생산, 디자인과 판매, 운영이라는 하나의 실이 모든 브랜드를 지나갑니다. 그렇게 이어진 둥근 원이 비드유니버스의 원형(原型)입니다.</p>
+        <p class="ai-line">› 그 실의 이름은 데이터. 모든 브랜드가 하나의 AI 운영체제로 연결돼요.</p>
       </article>
       <article class="glass">
-        <p class="kick">Universe · 둥근 세계관</p>
+        <p class="kick">NODE.03 — UNIVERSE · 둥근 세계관</p>
         <h3>둥글기에 유연하고,<br>유연하기에 넓어집니다.</h3>
         <p>유니버스(Universe)는 모서리 없는 하나의 세계입니다. 어느 방향으로든 부드럽게 이어지고, 새로운 구슬이 더해질수록 더 크게 둥글어집니다. 비드유니버스는 서로를 품고 함께 넓어지는 세계를 만듭니다.</p>
+        <p class="ai-line">› 새 브랜드가 더해져도, AI 직원과 자동 업무가 함께 늘어나요.</p>
       </article>
     </div>
   </div>
@@ -610,6 +855,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     <dl class="figures">
       <div class="rise"><dt>운영 브랜드</dt><dd class="num"><b>7</b></dd><dd class="note">주얼리 4 · 가방 1 · 리빙 2</dd></div>
       <div class="rise"><dt>판매 중인 상품</dt><dd class="num"><b>700+</b></dd><dd class="note">2026년 12월 기준</dd></div>
+      <div class="rise"><dt>AI 직원</dt><dd class="num"><b>15</b></dd><dd class="note">80개가 넘는 자동 업무를 24시간</dd></div>
       <div class="rise"><dt>인스타그램 팔로워</dt><dd class="num"><b>12.4<small>만</small></b></dd><dd class="note">7개 브랜드 합계 · 2026년 12월 기준</dd></div>
     </dl>
   </div>
@@ -618,15 +864,16 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
 <section class="brands" id="brands" aria-labelledby="brands-title">
   <div class="band-in">
     <header class="sec-head">
+      <p class="mod">04 · Brand Nodes</p>
       <h2 id="brands-title">일곱 개의 브랜드.</h2>
-      <p>주얼리부터 가방, 리빙까지. 브랜드마다 고유한 공식몰과 인스타그램을 운영합니다.</p>
+      <p>주얼리부터 가방, 리빙까지. 브랜드마다 고유한 공식몰과 인스타그램을 운영하고, 모두 하나의 AI 시스템에 연결되어 있습니다.</p>
     </header>
   </div>
 
   <div class="rail-wrap rise">
   <div class="rail" id="rail" tabindex="0" role="region" aria-label="브랜드 슬라이드">
     <article class="tile" id="t-coferry" aria-labelledby="t-coferry-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-coferry-h"><span class="logo" style="--ar:4.644;--lh:32px" role="img" aria-label="Coferry"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 01 · ONLINE</span><h3 class="t-logo" id="t-coferry-h"><span class="logo" style="--ar:4.644;--lh:32px" role="img" aria-label="Coferry"></span></h3></div>
       <p class="t-eye">코페리 · 가방</p>
       <p class="t-tag">누구나 자신만의 개성을 쉽게 표현하도록.</p>
       <p class="t-meta">숄더백 · 호보백 · 백팩</p>
@@ -637,7 +884,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </article>
 
     <article class="tile" id="t-apeti" aria-labelledby="t-apeti-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-apeti-h"><span class="logo" style="--ar:.944;--lh:54px" role="img" aria-label="APETI"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 02 · ONLINE</span><h3 class="t-logo" id="t-apeti-h"><span class="logo" style="--ar:.944;--lh:54px" role="img" aria-label="APETI"></span></h3></div>
       <p class="t-eye">아페티 · 주얼리</p>
       <p class="t-tag">일상 속의 특별함을 더하는 주얼리.</p>
       <p class="t-meta">데일리 반지 · 레이어링 세트</p>
@@ -648,7 +895,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </article>
 
     <article class="tile" id="t-cosmi" aria-labelledby="t-cosmi-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-cosmi-h"><span class="logo" style="--ar:2.931;--lh:40px" role="img" aria-label="COSMI"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 03 · ONLINE</span><h3 class="t-logo" id="t-cosmi-h"><span class="logo" style="--ar:2.931;--lh:40px" role="img" aria-label="COSMI"></span></h3></div>
       <p class="t-eye">코즈미 · 주얼리</p>
       <p class="t-tag">Small stars, softly staying with you.</p>
       <p class="t-meta">별을 닮은 반지 · 목걸이</p>
@@ -659,7 +906,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </article>
 
     <article class="tile" id="t-yar" aria-labelledby="t-yar-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-yar-h"><span class="logo" style="--ar:1.788;--lh:46px" role="img" aria-label="YÄR"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 04 · ONLINE</span><h3 class="t-logo" id="t-yar-h"><span class="logo" style="--ar:1.788;--lh:46px" role="img" aria-label="YÄR"></span></h3></div>
       <p class="t-eye">야르 · 주얼리</p>
       <p class="t-tag">Silver in every shape.</p>
       <p class="t-meta">S925 실버 오픈링 · 목걸이 · 팔찌</p>
@@ -670,7 +917,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </article>
 
     <article class="tile" id="t-sixa" aria-labelledby="t-sixa-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-sixa-h"><span class="logo" style="--ar:1.206;--lh:50px" role="img" aria-label="6A"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 05 · ONLINE</span><h3 class="t-logo" id="t-sixa-h"><span class="logo" style="--ar:1.206;--lh:50px" role="img" aria-label="6A"></span></h3></div>
       <p class="t-eye">식스에이 · 주얼리</p>
       <p class="t-tag">That makes souvenirs that can be given to anyone.</p>
       <p class="t-meta">실버925 반지 · 목걸이 · 선물 세트</p>
@@ -681,7 +928,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </article>
 
     <article class="tile" id="t-akoihaus" aria-labelledby="t-akoihaus-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-akoihaus-h"><span class="logo" style="--ar:5.91;--lh:26px" role="img" aria-label="Akoi Haus"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 06 · ONLINE</span><h3 class="t-logo" id="t-akoihaus-h"><span class="logo" style="--ar:5.91;--lh:26px" role="img" aria-label="Akoi Haus"></span></h3></div>
       <p class="t-eye">아코이하우스 · 리빙</p>
       <p class="t-tag">A Kind of I, a quiet expression of individuality.</p>
       <p class="t-meta">테리 · EVA 룸슈즈</p>
@@ -692,7 +939,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     </article>
 
     <article class="tile" id="t-produktepr" aria-labelledby="t-produktepr-h">
-      <div class="t-stage"><h3 class="t-logo" id="t-produktepr-h"><span class="logo" style="--ar:5.238;--lh:28px" role="img" aria-label="Produktepr"></span></h3></div>
+      <div class="t-stage"><span class="t-node">NODE 07 · ONLINE</span><h3 class="t-logo" id="t-produktepr-h"><span class="logo" style="--ar:5.238;--lh:28px" role="img" aria-label="Produktepr"></span></h3></div>
       <p class="t-eye">프로덕트피알 · 리빙</p>
       <p class="t-tag">Home products to provide a comfortable space.</p>
       <p class="t-meta">충전 케이블 · 키링 · 생활 소품</p>
@@ -721,14 +968,15 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="band-in">
     <header class="sec-head">
+      <p class="mod">05 · Pipeline</p>
       <h2 id="work-title">상품 하나가 브랜드가 되기까지.</h2>
-      <p>기획부터 운영까지, 네 단계를 모두 회사 안에서 합니다.</p>
+      <p>기획부터 운영까지 네 단계를 모두 회사 안에서, 단계마다 AI와 함께 합니다.</p>
     </header>
     <ol class="cards">
-      <li class="card rise"><span class="no">01</span><h3>기획·자체생산</h3><p>판매 데이터로 다음 상품을 기획하고, 해외 자체 공장과 직접 거래해 생산합니다. 주얼리, 가방, 리빙까지 제품별 생산 인프라를 갖췄고, 발주부터 입고까지 물류팀이 관리합니다.</p></li>
-      <li class="card rise"><span class="no">02</span><h3>브랜딩 디자인</h3><p>브랜드의 특색에 맞춰 제품을 디자인하고, 고유한 무드를 담은 비주얼을 만듭니다. 로고부터 상세페이지, 브랜드몰까지 인하우스 디자인팀이 일관되게 완성합니다.</p></li>
-      <li class="card rise"><span class="no">03</span><h3>판매·마케팅</h3><p>7개 공식몰과 스마트스토어, 에이블리, 지그재그 등 주요 플랫폼에서 판매합니다. 인스타그램 팔로워 12.4만을 기반으로, 세분화된 마케팅 조직이 메타·플랫폼 광고부터 시딩, 공동구매까지 분야별로 직접 운영합니다.</p></li>
-      <li class="card card-ai rise"><span class="no">04</span><h3>AI 운영 시스템</h3><p>직접 개발한 AI 에이전트 시스템으로 7개 브랜드를 소수 정예로 구축하고 운영합니다. 매출, 재고, 발주 관리와 일일 리포트를 자동화하고, 더 앞선 AI 활용을 위한 연구와 개발을 이어갑니다.</p><a href="#ai">AI 운영 자세히 →</a></li>
+      <li class="card rise"><span class="no">STEP 01</span><h3>기획·자체생산</h3><p>AI가 정리한 판매 데이터로 다음 상품을 기획하고, 해외 자체 공장과 직접 거래해 생산합니다. 주얼리, 가방, 리빙까지 제품별 생산 인프라를 갖췄고, 발주부터 입고까지 물류팀이 관리합니다.</p><span class="ai-tag">AI · 판매 데이터 분석</span></li>
+      <li class="card rise"><span class="no">STEP 02</span><h3>브랜딩 디자인</h3><p>브랜드의 특색에 맞춰 제품을 디자인하고, 고유한 무드를 담은 비주얼을 만듭니다. 로고부터 상세페이지, 브랜드몰까지 인하우스 디자인팀이 일관되게 완성합니다.</p><span class="ai-tag">AI · 크리에이티브 제작</span></li>
+      <li class="card rise"><span class="no">STEP 03</span><h3>판매·마케팅</h3><p>7개 공식몰과 스마트스토어, 에이블리, 지그재그 등 주요 플랫폼에서 판매합니다. 인스타그램 팔로워 12.4만을 기반으로, 세분화된 마케팅 조직이 메타·플랫폼 광고부터 시딩, 공동구매까지 분야별로 직접 운영합니다.</p><span class="ai-tag">AI · 광고 소재 점수</span></li>
+      <li class="card card-ai rise"><span class="no">STEP 04</span><h3>AI 운영 시스템</h3><p>직접 개발한 AI 에이전트 시스템으로 7개 브랜드를 소수 정예로 구축하고 운영합니다. 매출, 재고, 발주 관리와 일일 리포트를 자동화하고, 더 앞선 AI 활용을 위한 연구와 개발을 이어갑니다.</p><a href="#ai">AI 운영 자세히 →</a></li>
     </ol>
   </div>
 </section>
@@ -737,8 +985,9 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
 <section class="careers" id="careers" aria-labelledby="careers-title">
   <div class="band-in">
     <header class="sec-head">
+      <p class="mod">06 · Join</p>
       <p class="label">채용</p>
-      <h2 id="careers-title">함께 만들 사람을 찾습니다.</h2>
+      <h2 id="careers-title">AI와 함께 일할 사람을 찾습니다.</h2>
       <p>진행 중인 공고를 누르면 잡코리아에서 바로 지원할 수 있어요.</p>
     </header>
     <!-- JOBS:START -->
@@ -776,6 +1025,7 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
     <p class="foot-brands"><b>브랜드 공식몰</b><span class="sep"><a href="https://coferry.shop/" target="_blank" rel="noopener">Coferry</a><a href="https://apeti.co.kr/" target="_blank" rel="noopener">APETI</a><a href="https://cosmi.co.kr/" target="_blank" rel="noopener">COSMI</a><a href="https://yarseoul.kr/" target="_blank" rel="noopener">YÄR</a><a href="https://6ashop.kr/" target="_blank" rel="noopener">6A</a><a href="https://akoihaus.kr/" target="_blank" rel="noopener">Akoi Haus</a><a href="https://produktepr.com/" target="_blank" rel="noopener">Produktepr</a></span></p>
     <p class="sep"><span>주식회사 비드유니버스</span><span>대표 전수빈</span><span>사업자등록번호 154-88-04029 · <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1548804029" target="_blank" rel="noopener">사업자정보 확인</a></span><span>통신판매업 신고 2026-고양덕양구-2568호</span></p>
     <p class="sep"><span>경기도 고양시 덕양구 꽃마을로 42, 향동 센트럴타워 505호</span><span>전화 070-8019-0970</span><span>contact@bead-uni.com</span></p>
+    <p class="foot-sys"><span>●</span> BEAD UNIVERSE OS · ALL SYSTEMS OPERATIONAL</p>
     <p class="copyr">Copyright © 2026 Bead Universe Co., Ltd. All rights reserved.</p>
     <p class="foot-admin"><a href="/office/" rel="nofollow">관리자 입장</a></p>
   </div>
@@ -1084,6 +1334,137 @@ h1,h2,h3,.hero-tag,.statement,.figures .num b,.t-tag{font-family:var(--display)}
       target.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
   });
+
+  // ══ v2: Bead Universe OS ══
+  const pad = n => String(n).padStart(2, '0');
+  const kst = () => { const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 540) * 60000); return d; };
+  const clockEls = ['tn-clock', 'hero-clock'].map(id => document.getElementById(id)).filter(Boolean);
+  const tickClock = () => { const d = kst(); const t = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; clockEls.forEach(e => { e.textContent = t; }); };
+  tickClock(); setInterval(tickClock, 1000);
+
+  // 부팅 화면: 세션마다 한 번, 누르면 넘김
+  const boot = document.getElementById('boot');
+  if (boot) {
+    let seenBoot = false;
+    try { seenBoot = sessionStorage.getItem('bu_boot') === '1'; sessionStorage.setItem('bu_boot', '1'); } catch (e) {}
+    if (seenBoot || reduce.matches) boot.remove();
+    else {
+      const L = ['BEAD UNIVERSE OS v2026.12', 'mounting brand nodes ........ <b>7/7</b>', 'waking AI agents ............ <b>15/15</b>',
+        'scheduler · automations ..... <b>80+ RUNNING</b>', 'sync · sales / stock / ads ... <b>OK</b>', 'ACCESS GRANTED — welcome.'];
+      const box = document.getElementById('boot-in');
+      box.innerHTML = L.map((l, i) => `<p style="animation-delay:${i * 0.22}s">› ${l}</p>`).join('') + '<div class="boot-bar"><i></i></div>';
+      const close = () => { boot.classList.add('done'); setTimeout(() => boot.remove(), 700); };
+      const t = setTimeout(close, 1900);
+      boot.addEventListener('click', () => { clearTimeout(t); close(); });
+    }
+  }
+
+  // ── 가동 중인 시스템: 가상 데이터 (실제 상품명 · 숫자 아님) ──
+  const sysRoot = document.getElementById('systems');
+  if (sysRoot) {
+    const BR = [['코페리','#9cc0ff'],['아페티','#f0abfc'],['코즈미','#a78bfa'],['야르','#5eead4'],['식스에이','#7dd3fc'],['아코이하우스','#fda4af'],['프로덕트피알','#fcd34d']];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // 매출 스트림: 모양만 움직이는 선 (값은 가림)
+    const salesEl = document.getElementById('sales');
+    const series = BR.map(() => Array.from({ length: 24 }, () => rnd(.3, .7)));
+    salesEl.innerHTML = BR.map(([n], i) => `<div class="srow"><b>${n}</b><svg viewBox="0 0 230 26" preserveAspectRatio="none"><polyline id="pl${i}"/></svg><span class="mask">₩ ▒▒▒,▒▒▒</span></div>`).join('');
+    const drawSales = () => series.forEach((s, i) => {
+      const pl = document.getElementById('pl' + i);
+      pl.setAttribute('points', s.map((v, k) => `${(k * 10).toFixed(0)},${(26 - v * 24).toFixed(1)}`).join(' '));
+      pl.style.stroke = BR[i][1];
+    });
+    const stepSales = () => series.forEach(s => { s.shift(); s.push(Math.min(.96, Math.max(.06, s[s.length - 1] + rnd(-.16, .18)))); });
+    drawSales();
+    let lastSync = Date.now();
+    const syncEl = document.getElementById('sync-ago');
+
+    // 판매 순위: 가상 상품명, 사진 없음
+    const ITEMS = [['α-01 실버 오픈링','주얼리'],['β-07 레이어드 목걸이','주얼리'],['γ-12 미니 숄더백','가방'],['δ-03 소프트 룸슈즈','리빙'],['ε-21 컬러 키링','리빙'],['ζ-09 볼 이어링','주얼리'],['η-15 체인 팔찌','주얼리']];
+    const rankEl = document.getElementById('rank');
+    let order = ITEMS.map((_, i) => i).slice(0, 5), prevPos = {};
+    const drawRank = () => {
+      rankEl.innerHTML = order.map((it, p) => {
+        const was = prevPos[it]; const tr = was === undefined ? '<span class="tr up">NEW</span>' : was > p ? `<span class="tr up">▲${was - p}</span>` : was < p ? `<span class="tr dn">▼${p - was}</span>` : '<span class="tr eq">—</span>';
+        return `<li><span class="n">${p + 1}</span><span class="noimg">NO<br>IMAGE</span><span class="nm"><b>${ITEMS[it][0]}</b><span>${ITEMS[it][1]} · ₩ ▒▒,▒▒▒</span></span>${tr}</li>`;
+      }).join('');
+      prevPos = {}; order.forEach((it, p) => { prevPos[it] = p; });
+    };
+    order.forEach((it, p) => { prevPos[it] = p; }); drawRank();
+    const stepRank = () => {
+      const a = Math.floor(rnd(0, 4)); [order[a], order[a + 1]] = [order[a + 1], order[a]];
+      if (Math.random() < .3) { const out = ITEMS.map((_, i) => i).filter(i => !order.includes(i)); order[4] = out[Math.floor(rnd(0, out.length))]; }
+      drawRank();
+    };
+
+    // 재고 장부 스트림
+    const erpEl = document.getElementById('erp');
+    const ACT = ['송장 출고 → 재고 −1', '입고 반영 → 재고 +▒', '옵션 매칭 완료', '플랫폼 재고 동기화', '반품 입고 → 재고 +1', '이상 수량 없음 · 검수 통과'];
+    const sku = () => `SKU-${'αβγδεζη'[Math.floor(rnd(0, 7))]}${pad(Math.floor(rnd(1, 30)))}`;
+    const pushErp = () => {
+      const li = document.createElement('li'); li.innerHTML = `<span>${sku()}</span><span>${ACT[Math.floor(rnd(0, ACT.length))]}</span>`;
+      erpEl.append(li); while (erpEl.children.length > 9) erpEl.firstElementChild.remove();
+    };
+    for (let i = 0; i < 8; i++) pushErp();
+
+    // 리오더 경보 · 광고 효율 막대
+    const reEl = document.getElementById('reorder');
+    reEl.innerHTML = ITEMS.slice(0, 4).map(([n], i) => `<div class="bar-r${i < 2 ? ' warn' : ''}"><b>${n}</b>${i < 2 ? '<span class="tag-w">발주 권장</span>' : '<span class="mask">D-▒▒</span>'}<span class="track2"><i></i></span></div>`).join('');
+    const adsEl = document.getElementById('ads');
+    adsEl.innerHTML = [0, 1, 3, 4, 5].map(i => `<div class="bar-r"><b>${BR[i][0]}</b><span class="mask">ROAS ▒▒▒%</span><span class="track2"><i></i></span></div>`).join('');
+    const stepBars = () => {
+      reEl.querySelectorAll('i').forEach((b, i) => b.style.setProperty('--w', (i < 2 ? rnd(8, 24) : rnd(40, 90)).toFixed(0) + '%'));
+      adsEl.querySelectorAll('i').forEach(b => b.style.setProperty('--w', rnd(35, 95).toFixed(0) + '%'));
+    };
+    stepBars();
+
+    // CS 에이전트 대화 (예시)
+    const chatEl = document.getElementById('chat');
+    const CONV = [
+      ['주문한 반지 언제 받을 수 있나요?', '안녕하세요 고객님! 주문하신 상품은 오늘 출고 예정이에요. 송장이 나오면 바로 알림톡으로 보내 드릴게요.'],
+      ['사이즈 교환 가능할까요?', '네, 가능해요. 받으신 날부터 7일 안에 교환 신청해 주시면 회수 기사님이 방문해요.'],
+      ['선물 포장도 되나요?', '물론이에요! 주문 메모에 "선물 포장"이라고 남겨 주시면 포장해서 보내 드려요.'],
+    ];
+    let ci = 0, chatBusy = false;
+    const stepChat = () => {
+      if (chatBusy) return; chatBusy = true;
+      const [q, a] = CONV[ci++ % CONV.length];
+      chatEl.innerHTML = `<div class="bub q">${q}</div><div class="bub a"><small>AI 초안 · 별이</small><span class="typing"><i></i><i></i><i></i></span></div>`;
+      setTimeout(() => { const b = chatEl.querySelector('.bub.a'); if (b) b.innerHTML = `<small>AI 초안 · 별이</small>${a}`; chatBusy = false; }, 1400);
+    };
+    stepChat();
+
+    // 자동 업무 대기열: 실제 주기대로 다음 실행까지 남은 시간
+    const JOBS = [['자사몰 매출 수집', 5], ['송장 → 재고 장부 반영', 5], ['벤더 데이터 갱신', 10], ['메타 광고 성과 수집', 30], ['리오더 경보 계산', 60], ['환율 기록', 60], ['광고 라이브러리 수집', 180], ['브랜드 일일 리포트', 1440]];
+    const jobsEl = document.getElementById('jobs2');
+    const iv = m => m >= 1440 ? '매일 08:00' : m >= 60 ? `매 ${m / 60}시간` : `매 ${m}분`;
+    jobsEl.innerHTML = JOBS.map(([n, m]) => `<li><span class="d"></span><b>${n}</b><span class="iv">${iv(m)}</span><span class="cd">--:--</span></li>`).join('');
+    const cds = Array.from(jobsEl.querySelectorAll('li'));
+    const tickJobs = () => {
+      const d = kst(), sec = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+      JOBS.forEach(([, m], i) => {
+        const left = m >= 1440 ? ((8 * 3600 - sec) % 86400 + 86400) % 86400 || 86400 : m * 60 - (sec % (m * 60));
+        const h = Math.floor(left / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
+        cds[i].lastElementChild.textContent = h ? `${h}:${pad(mm)}:${pad(ss)}` : `${pad(mm)}:${pad(ss)}`;
+        cds[i].classList.toggle('hot', left <= 20);
+      });
+      const ago = Math.round((Date.now() - lastSync) / 1000);
+      syncEl.textContent = ago < 3 ? '방금' : `${ago}초 전`;
+    };
+    tickJobs(); setInterval(tickJobs, 1000);
+
+    // 화면에 보일 때만 움직임
+    let live = false, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+    const run = on => {
+      [t1, t2, t3, t4].forEach(clearInterval);
+      if (!on || reduce.matches || document.hidden) return;
+      t1 = setInterval(() => { stepSales(); drawSales(); if (Math.random() < .25) lastSync = Date.now(); }, 1200);
+      t2 = setInterval(stepRank, 3600);
+      t3 = setInterval(() => { pushErp(); }, 1500);
+      t4 = setInterval(() => { stepBars(); stepChat(); }, 5200);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { live = e.isIntersecting; run(live); }).observe(sysRoot);
+    document.addEventListener('visibilitychange', () => run(live));
+  }
 
 })();
 </script>
