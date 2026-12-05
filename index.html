@@ -583,7 +583,8 @@ body{background:#05060a;color:var(--ink)}
 .srow .mask{text-align:right;font-size:12px}
 /* 랭킹 */
 .rank{list-style:none;margin:0;padding:0;position:relative}
-.rank li{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rank li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed rgb(255 255 255 / .06);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.rank li:last-child{border-bottom:0}
 .rank .n{font-family:var(--mono);font-size:13px;color:var(--hud);font-weight:600}
 .noimg{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:8px;letter-spacing:.06em;line-height:1.2;text-align:center;color:#4d5566;
   border:1px dashed rgb(255 255 255 / .14);background:repeating-linear-gradient(135deg,rgb(255 255 255 / .025) 0 6px,transparent 6px 12px)}
@@ -814,7 +815,7 @@ body{background:#03040a}
 <section class="hero" id="top" data-zone="LOBBY" aria-labelledby="hero-title">
   <div class="vr" aria-hidden="true"><div class="vr-sky"></div><div class="vr-horizon"></div><div class="vr-floor"></div></div>
   <div class="band-in">
-    <p class="hud-line">BEAD UNIVERSE OS · v2026.12 · <span id="hero-clock">--:--:--</span> KST</p>
+    <p class="hud-line"><span id="hero-clock">--:--:--</span> KST</p>
     <a class="hero-live" href="#ai"><span class="live"></span>지금 <b>AI 직원 15명</b>이 근무 중</a>
     <h1 class="mark" id="hero-title"><img src="symbol.svg" alt="Bead Universe" width="1304" height="650"></h1>
     <nav class="names" aria-label="브랜드 바로가기">
@@ -1514,7 +1515,7 @@ body{background:#03040a}
     const drawRank = () => {
       rankEl.innerHTML = order.map((it, p) => {
         const was = prevPos[it]; const tr = was === undefined ? '<span class="tr up">NEW</span>' : was > p ? `<span class="tr up">▲${was - p}</span>` : was < p ? `<span class="tr dn">▼${p - was}</span>` : '<span class="tr eq">—</span>';
-        return `<li><span class="n">${p + 1}</span><span class="noimg">NO<br>IMAGE</span><span class="nm"><b>${ITEMS[it][0]}</b><span>${ITEMS[it][1]} · ₩ ▒▒,▒▒▒</span></span>${tr}</li>`;
+        return `<li><span class="n">${p + 1}</span><span class="nm"><b>${ITEMS[it][0]}</b><span>${ITEMS[it][1]} · ₩ ▒▒,▒▒▒</span></span>${tr}</li>`;
       }).join('');
       prevPos = {}; order.forEach((it, p) => { prevPos[it] = p; });
     };
@@ -1575,9 +1576,11 @@ body{background:#03040a}
     // CS 에이전트 대화 (예시)
     const chatEl = document.getElementById('chat');
     const CONV = [
-      ['주문한 반지는 언제 받아볼 수 있을까요?', '안녕하세요, 고객님. 주문하신 상품은 오늘 출고 준비를 마쳤어요. 배송이 시작되면 곧바로 안내해 드릴게요.'],
-      ['사이즈 교환이 가능할까요?', '물론입니다. 원하시는 사이즈를 알려 주시면 교환 절차를 바로 도와드릴게요.'],
-      ['선물 포장도 되나요?', '네, 가능합니다. 소중한 분께 전하실 수 있도록 정성껏 준비해 보내 드릴게요.'],
+      ['어제 받은 목걸이 체인이 끊어져 있었어요. 선물용이라 모레까지 꼭 필요한데 방법이 있을까요?', '불편을 드려 정말 죄송합니다. 새 제품을 오늘 출고분으로 먼저 보내 드리고, 받으신 제품은 새 제품이 도착한 뒤에 회수하도록 접수해 두었어요. 선물 포장도 함께 해 드릴게요.'],
+      ['쿠폰을 적용했는데 할인 전 가격으로 결제된 것 같아요. 취소하고 다시 주문해야 하나요?', '다시 주문하실 필요 없어요. 주문 내역을 확인해 보니 쿠폰 할인 금액이 빠져 있어, 그 차액만큼 부분 환불을 바로 진행했습니다. 결제하신 수단으로 2~3일 안에 돌아갑니다.'],
+      ['금속 알레르기가 있는데, 이 반지는 써지컬 스틸이랑 실버 중에 어떤 게 더 나을까요?', '피부가 민감하시다면 니켈이 들어가지 않은 925 실버 옵션을 추천드려요. 아직 출고 전이라, 원하시면 지금 주문을 실버 옵션으로 바로 바꿔 드릴게요.'],
+      ['다른 브랜드 두 곳에서 따로 주문했는데, 한 번에 받을 수 있을까요? 배송비도 두 번 냈어요.', '두 주문 모두 아직 출고 전이라 한 상자로 묶어 보내 드리도록 바꿔 두었어요. 중복으로 결제된 배송비 한 건은 자동으로 환불 처리했습니다.'],
+      ['해외에 사는 친구에게 보내고 싶은데, 받는 사람 이름만 영어로 바꿔서 보낼 수 있나요?', '네, 가능합니다. 받는 분 정보를 영문으로 바꿔 해외 배송으로 접수해 드릴게요. 나라에 따라 관세가 생길 수 있어, 예상 금액도 함께 안내해 드릴게요.'],
     ];
     let ci = 0, chatBusy = false;
     const stepChat = () => {
