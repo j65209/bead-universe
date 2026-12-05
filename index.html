@@ -707,6 +707,11 @@ body{background:#05060a;color:var(--ink)}
 .cs-pane{box-shadow:0 0 0 1px rgb(122 162 255 / .2),0 50px 140px -40px rgb(124 108 240 / .7)}
 .cs-pane .chat{min-height:280px}
 @media (max-width:900px){.cs-hero{grid-template-columns:minmax(0,1fr)}}
+/* 가로 빛줄이 심볼을 가로지르지 않게: 선 대신 바닥 위 은은한 빛 */
+.vr-horizon{display:none}
+.vr-floor{height:38%}
+.vr::after{content:"";position:absolute;left:0;right:0;bottom:30%;height:24%;pointer-events:none;
+  background:radial-gradient(60% 100% at 50% 100%,rgb(122 162 255 / .16),transparent 70%)}
 </style>
 </head>
 <body>
