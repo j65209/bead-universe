@@ -758,7 +758,16 @@ body{background:#03040a}
 .hero,.work,.ai{background:transparent}
 .ai-bg{-webkit-mask:linear-gradient(180deg,transparent,#000 28%,#000 80%,transparent);mask:linear-gradient(180deg,transparent,#000 28%,#000 80%,transparent)}
 .ai-grid{display:none}
-.orb{opacity:.38}
+/* 성능: 움직이는 배경 위 흐림(blur) 효과는 스크롤을 무겁게 해서 쓰지 않음 */
+*:not(.topnav){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root{--panel:rgb(13 16 26 / .84)}
+.glass{background:rgb(13 16 26 / .86)!important}
+/* 성능: 화면 전체를 다시 그리게 하는 무한 반복 효과는 정지 (글자 빛 흐름 · 막대 반짝임 · 진주 회전) */
+.hero-live b,.hero-tag em,.aurora,.doc .sk,.flow-row,.pearl,.num b{animation:none!important}
+.orb{filter:none;animation:none;opacity:1;background:none}
+.o1{background:radial-gradient(closest-side,rgb(44 79 160 / .32),transparent)}
+.o2{background:radial-gradient(closest-side,rgb(91 63 184 / .28),transparent)}
+.o3{background:radial-gradient(closest-side,rgb(15 118 110 / .16),transparent)}
 .careers,.brands{position:relative}
 .page{position:relative;z-index:0}
 /* 시야 테두리 */
@@ -1712,7 +1721,7 @@ body{background:#03040a}
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, DPR = 1, stars = [], speed = .0016, boost = 0, lastY = scrollY, running = true;
     const N = innerWidth < 734 ? 110 : 220;
-    const size = () => { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    const size = () => { DPR = 1; W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
     const mk = (z) => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: z ?? Math.random(), h: Math.random() < .15 ? (Math.random() < .5 ? 220 : 265) : 0 });
     size(); stars = Array.from({ length: N }, () => mk());
     // 첫 화면 아래쪽: 선 없이 은은한 빛 그라데이션 (스크롤하면 사라짐)
