@@ -710,13 +710,77 @@ body{background:#05060a;color:var(--ink)}
 /* 가로 빛줄이 심볼을 가로지르지 않게: 선 대신 바닥 위 은은한 빛 */
 .vr-horizon{display:none}
 .vr-floor{height:38%}
-.vr::after{content:"";position:absolute;left:0;right:0;bottom:30%;height:24%;pointer-events:none;
-  background:radial-gradient(60% 100% at 50% 100%,rgb(122 162 255 / .16),transparent 70%)}
+.vr::after{content:"";position:absolute;left:-10%;right:-10%;bottom:22%;height:40%;pointer-events:none;
+  background:radial-gradient(closest-side,rgb(122 162 255 / .14),transparent)}
+</style>
+<style>
+/* ══ v4: 가상현실 깊이감 ══ */
+body{background:#03040a}
+.space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.hero,.work,.ai{background:transparent}
+.ai-bg{-webkit-mask:linear-gradient(180deg,transparent,#000 28%,#000 80%,transparent);mask:linear-gradient(180deg,transparent,#000 28%,#000 80%,transparent)}
+.ai-grid{display:none}
+.orb{opacity:.38}
+.careers,.brands{position:relative}
+.page{position:relative;z-index:0}
+/* 시야 테두리 */
+.visor{position:fixed;inset:0;z-index:60;pointer-events:none}
+.vc{position:absolute;width:26px;height:26px;border:1px solid rgb(122 162 255 / .45)}
+.vc.tl{top:calc(70px + env(safe-area-inset-top,0px));left:14px;border-right:0;border-bottom:0}
+.vc.tr{top:calc(70px + env(safe-area-inset-top,0px));right:14px;border-left:0;border-bottom:0}
+.vc.bl{bottom:14px;left:14px;border-right:0;border-top:0}
+.vc.br{bottom:14px;right:14px;border-left:0;border-top:0}
+.vr-read{position:absolute;bottom:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:rgb(154 163 181 / .75)}
+.vr-read b{color:var(--cyan);font-weight:500}
+.vr-l{left:50px}.vr-r{right:50px}
+.v-reticle{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:.0;transition:opacity .4s}
+.v-reticle::before,.v-reticle::after{content:"";position:absolute;background:rgb(122 162 255 / .6)}
+.v-reticle::before{left:8.5px;top:0;width:1px;height:18px}.v-reticle::after{top:8.5px;left:0;height:1px;width:18px}
+@media (max-width:734px){.vr-read,.v-reticle{display:none}.vc{width:18px;height:18px}.vc.tl,.vc.tr{top:calc(64px + env(safe-area-inset-top,0px))}.vc.tl,.vc.bl{left:8px}.vc.tr,.vc.br{right:8px}.vc.bl,.vc.br{bottom:8px}}
+/* 첫 화면 3D 시차 */
+.hero > .band-in{transform:perspective(1200px) rotateX(var(--hx,0deg)) rotateY(var(--hy,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
+.hero .mark{transform:translateZ(60px)}
+.hero .names{transform:translateZ(30px)}
+.vr-floor{height:42%;background-size:64px 64px;
+  background-image:linear-gradient(rgb(122 162 255 / .5) 1px,transparent 1px),linear-gradient(90deg,rgb(122 162 255 / .5) 1px,transparent 1px);
+  transform:perspective(380px) rotateX(64deg) translateX(var(--fx,0px));-webkit-mask:linear-gradient(0deg,#000 0%,rgb(0 0 0 / .6) 45%,transparent 100%);mask:linear-gradient(0deg,#000 0%,rgb(0 0 0 / .6) 45%,transparent 100%)}
+@keyframes floor{to{background-position:0 64px}}
+.ai-mod{display:flex;justify-content:center;margin-bottom:18px}
+.ai-mod::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.sec-head .mod{display:flex;justify-content:center}
+.sec-head .mod::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.sys-head .mod{display:flex;justify-content:center}
+.sys-head .mod::after,.flow-k{content:""}
+.sys-head .mod::after{width:22px;height:1px;background:currentColor;opacity:.7}
+.cs-copy .mod::after{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.cs-copy .mod::before{display:none}
+/* 패널 · 카드: 3D 기울기 + 깊이 등장 */
+@media (hover:hover) and (pointer:fine){
+  .tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s ease,box-shadow .35s ease}
+  .tile.tilt:hover{--ty:-4px}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .deep{animation:deepIn linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes deepIn{from{opacity:.15;transform:perspective(1000px) rotateX(18deg) translateY(70px) scale(.94)}to{opacity:1;transform:none}}
+  }
+}
+.flow-k{font-family:var(--mono)}
+.vr-floor,.vr-sky,.vr::after{display:none}
+.hero .mark img{width:min(72vw,560px)}
+/* 경계선 부드럽게: 섹션 사이 이음새가 안 보이게 */
+.work{margin-top:0}
+.foot{background:linear-gradient(180deg,transparent,#020308 40%)}
+@media (prefers-reduced-motion:reduce){.hero > .band-in{transform:none}.visor .v-reticle{display:none}}
 </style>
 </head>
 <body>
 
 <div class="boot" id="boot" aria-hidden="true"><div class="boot-in" id="boot-in"></div><p class="boot-skip">CLICK TO SKIP</p></div>
+<canvas class="space" id="space" aria-hidden="true"></canvas>
+<div class="visor" aria-hidden="true"><i class="vc tl"></i><i class="vc tr"></i><i class="vc bl"></i><i class="vc br"></i>
+  <span class="vr-read vr-l">DEPTH <b id="v-depth">000</b> m</span><span class="vr-read vr-r"><b id="v-sec">BOOT</b> · <span id="v-pct">0</span>%</span>
+  <i class="v-reticle"></i></div>
 <div class="page" lang="ko">
 
 <nav class="topnav" id="topnav" aria-label="사이트 메뉴">
@@ -727,7 +791,7 @@ body{background:#05060a;color:var(--ink)}
 
 <main>
 
-<section class="hero" id="top" aria-labelledby="hero-title">
+<section class="hero" id="top" data-zone="LOBBY" aria-labelledby="hero-title">
   <div class="vr" aria-hidden="true"><div class="vr-sky"></div><div class="vr-horizon"></div><div class="vr-floor"></div></div>
   <div class="band-in">
     <p class="hud-line">BEAD UNIVERSE OS · v2026.12 · <span id="hero-clock">--:--:--</span> KST</p>
@@ -745,7 +809,6 @@ body{background:#05060a;color:var(--ink)}
     <p class="hero-tag">일곱 개의 브랜드,<br><em>하나의 AI 운영체제.</em></p>
     <p class="hero-sub">주얼리 · 가방 · 리빙 브랜드를 직접 기획하고, 직접 만든 AI 시스템으로 24시간 운영합니다.</p>
     <div class="cta">
-      <a class="btn ai-btn" href="#ai">시스템 접속하기</a>
       <a class="btn ghost" href="#brands">브랜드 보기</a>
       <a class="btn ghost" href="#careers">채용 공고</a>
     </div>
@@ -755,23 +818,23 @@ body{background:#05060a;color:var(--ink)}
 </section>
 
 
-<section class="ai" id="ai" aria-labelledby="ai-title">
+<section class="ai" id="ai" data-zone="AI CORE" aria-labelledby="ai-title">
   <div class="ai-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="ai-grid"></div></div>
   <div class="band-in">
     <header class="ai-head">
-      <p class="mod">01 · AI Core</p><br>
+      <p class="mod ai-mod">01 · AI Core</p>
       <p class="ai-chip"><span class="live"></span>AI-NATIVE COMPANY · 24/7 RUNNING</p>
       <h2 id="ai-title"><span class="aurora">우리는 AI에<br>진심입니다.</span></h2>
       <p class="ai-lead">반복되는 업무는 <b>직접 설계한 AI 직원 15명</b>이 24시간 맡고, 사람은 판단과 창작에 집중합니다. 일곱 브랜드의 운영 전반이 <b>하나의 AI 오피스</b> 위에서 움직입니다.</p>
     </header>
-    <dl class="ai-stats">
+    <dl class="ai-stats deep">
       <div><dt>AI 직원</dt><dd class="v"><b data-to="15">15</b><small>명</small></dd><dd class="s">팀마다 배치된 전담 에이전트</dd></div>
       <div><dt>자동화 업무</dt><dd class="v"><b data-to="80">80</b><small>+</small></dd><dd class="s">매일 스스로 실행됩니다</dd></div>
       <div><dt>근무 시간</dt><dd class="v"><b data-to="24">24</b><small>시간</small></dd><dd class="s">멈추지 않는 상시 가동</dd></div>
       <div><dt>자체 개발 코드</dt><dd class="v"><b data-to="12">12</b><small>만 줄+</small></dd><dd class="s">전부 사내에서 직접 개발</dd></div>
     </dl>
 
-    <div class="console">
+    <div class="console deep">
       <div class="pane">
         <div class="pane-bar"><i></i><i></i><i></i><span>bead-universe · automation.log</span><em><span class="live"></span>LIVE</em></div>
         <ol class="term" id="term" aria-label="자동 업무 기록"></ol>
@@ -816,7 +879,7 @@ body{background:#05060a;color:var(--ink)}
       <h3>지금 이 순간에도<br>돌아가는 시스템.</h3>
       <p>매출부터 재고, 광고, 고객 경험까지. 사람이 자리를 비운 시간에도 시스템은 멈추지 않습니다.</p>
     </header>
-    <div class="sys-grid">
+    <div class="sys-grid deep">
       <div class="pane hud sp7"><div class="pane-bar"><i></i><i></i><i></i><span>sales.stream · 브랜드별 매출 수집</span><em><span class="live"></span>SYNC</em></div>
         <div class="pb"><div class="pb-k"><span>BRAND NODE</span><span>실시간 동기화 · <em id="sync-ago">방금</em></span></div><div id="sales"></div></div></div>
       <div class="pane hud sp5"><div class="pane-bar"><i></i><i></i><i></i><span>ranking.live · 판매 순위</span><em>AUTO</em></div>
@@ -844,7 +907,7 @@ body{background:#05060a;color:var(--ink)}
   </div>
 </section>
 
-<section class="story" id="about" aria-labelledby="about-title">
+<section class="story" id="about" data-zone="ORIGIN" aria-labelledby="about-title">
   <div class="band-in">
     <header class="sec-head story-head">
       <p class="mod">03 · Origin</p>
@@ -900,7 +963,7 @@ body{background:#05060a;color:var(--ink)}
   </div>
 </section>
 
-<section class="brands" id="brands" aria-labelledby="brands-title">
+<section class="brands" id="brands" data-zone="BRAND NODES" aria-labelledby="brands-title">
   <div class="band-in">
     <header class="sec-head">
       <p class="mod">04 · Brand Nodes</p>
@@ -1004,7 +1067,7 @@ body{background:#05060a;color:var(--ink)}
   </div>
 </section>
 
-<section class="work" id="work" aria-labelledby="work-title">
+<section class="work" id="work" data-zone="PIPELINE" aria-labelledby="work-title">
   <div class="band-in">
     <header class="sec-head">
       <p class="mod">05 · Pipeline</p>
@@ -1021,7 +1084,7 @@ body{background:#05060a;color:var(--ink)}
 </section>
 
 
-<section class="careers" id="careers" aria-labelledby="careers-title">
+<section class="careers" id="careers" data-zone="JOIN" aria-labelledby="careers-title">
   <div class="band-in">
     <header class="sec-head">
       <p class="mod">06 · Join</p>
@@ -1507,6 +1570,102 @@ body{background:#05060a;color:var(--ink)}
     let csT = 0;
     if (csBox && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { clearInterval(csT); if (e.isIntersecting && !reduce.matches) csT = setInterval(stepChat, 5200); }).observe(csBox);
     document.addEventListener('visibilitychange', () => run(live));
+  }
+
+  // ══ v4: 가상 공간 ══
+  // 별 공간: 앞으로 천천히 나아가고, 스크롤이 빠르면 순간 가속
+  const cv = document.getElementById('space');
+  if (cv && cv.getContext) {
+    const ctx = cv.getContext('2d');
+    let W = 0, H = 0, DPR = 1, stars = [], speed = .0016, boost = 0, lastY = scrollY, running = true;
+    const N = innerWidth < 734 ? 110 : 220;
+    const size = () => { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+    const mk = (z) => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: z ?? Math.random(), h: Math.random() < .15 ? (Math.random() < .5 ? 220 : 265) : 0 });
+    size(); stars = Array.from({ length: N }, () => mk());
+    // 첫 화면 아래쪽: 선 없이 은은한 빛 그라데이션 (스크롤하면 사라짐)
+    cv.camX = 0; let camX = 0;
+    const drawFloor = () => {
+      const fa = Math.max(0, 1 - scrollY / (H * .8));
+      if (fa <= 0) return;
+      camX += (cv.camX - camX) * .05;
+      const gx = W / 2 + camX * W * .06, gy = H * 1.05 - scrollY * .4, R = Math.max(W, H) * .75;
+      ctx.save(); ctx.translate(gx, gy); ctx.scale(1.6, .55);
+      const hg = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+      hg.addColorStop(0, `rgba(110,140,255,${.22 * fa})`);
+      hg.addColorStop(.35, `rgba(124,108,240,${.12 * fa})`);
+      hg.addColorStop(.7, `rgba(90,80,200,${.04 * fa})`);
+      hg.addColorStop(1, 'rgba(90,80,200,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, R, 0, 6.283); ctx.fill(); ctx.restore();
+    };
+    addEventListener('resize', size);
+    const frame = () => {
+      const dy = Math.abs(scrollY - lastY); lastY = scrollY;
+      boost = Math.min(.05, boost * .9 + dy * .00006);
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H * .42, f = Math.max(W, H) * .5;
+      for (const s of stars) {
+        const pz = s.z;
+        s.z -= speed + boost;
+        if (s.z <= .02) Object.assign(s, mk(1));
+        const sx = cx + s.x / s.z * f * .5, sy = cy + s.y / s.z * f * .5;
+        if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) { Object.assign(s, mk(1)); continue; }
+        const a = Math.min(1, (1 - s.z) * 1.3), r = Math.max(.3, (1 - s.z) * 1.6);
+        const col = s.h ? `hsla(${s.h},90%,78%,${a})` : `rgba(220,230,255,${a})`;
+        if (boost > .004) {
+          const ox = cx + s.x / pz * f * .5, oy = cy + s.y / pz * f * .5;
+          ctx.strokeStyle = col; ctx.lineWidth = r; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(sx, sy); ctx.stroke();
+        } else { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); }
+      }
+      drawFloor();
+      if (running) requestAnimationFrame(frame);
+    };
+    if (reduce.matches) { speed = 0; running = false; frame(); addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true }); }
+    else requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange', () => { const was = running; running = !document.hidden && !reduce.matches; if (running && !was) requestAnimationFrame(frame); });
+  }
+
+  // 시야 HUD: 지금 구역 · 깊이 · 진행률
+  const zones = Array.from(document.querySelectorAll('[data-zone]'));
+  const vSec = document.getElementById('v-sec'), vPct = document.getElementById('v-pct'), vDepth = document.getElementById('v-depth');
+  const reticle = document.querySelector('.v-reticle');
+  if (vSec) {
+    let q2 = false;
+    const hud = () => {
+      q2 = false;
+      const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+      vPct.textContent = Math.round(p * 100);
+      vDepth.textContent = String(Math.round(scrollY / 8)).padStart(3, '0');
+      let z = zones[0];
+      zones.forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .45) z = el; });
+      vSec.textContent = z ? z.dataset.zone : '';
+      if (reticle) { reticle.style.opacity = '.55'; clearTimeout(hud.t); hud.t = setTimeout(() => { reticle.style.opacity = '0'; }, 500); }
+    };
+    addEventListener('scroll', () => { if (!q2) { q2 = true; requestAnimationFrame(hud); } }, { passive: true });
+    hud();
+  }
+
+  // 첫 화면: 마우스를 따라 공간이 살짝 기울어짐
+  const heroIn = document.querySelector('.hero > .band-in'), floorEl = document.querySelector('.vr-floor');
+  if (heroIn && !reduce.matches && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('pointermove', e => {
+      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+      heroIn.style.setProperty('--hy', (nx * 6).toFixed(2) + 'deg');
+      heroIn.style.setProperty('--hx', (-ny * 5).toFixed(2) + 'deg');
+      if (cv) cv.camX = -nx;
+    });
+    hero.addEventListener('pointerleave', () => { heroIn.style.setProperty('--hy', '0deg'); heroIn.style.setProperty('--hx', '0deg'); if (cv) cv.camX = 0; });
+  }
+
+  // 패널 · 카드 3D 기울기
+  if (!reduce.matches && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.pane.hud, .tile, .card, .cs-pts li').forEach(el => {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+        el.style.setProperty('--ry', (nx * 5).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-ny * 5).toFixed(2) + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
+    });
   }
 
 })();
