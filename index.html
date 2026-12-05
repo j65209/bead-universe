@@ -632,6 +632,8 @@ body{background:#05060a;color:var(--ink)}
 .story-sticky{background:radial-gradient(56% 46% at 50% 40%,rgb(79 127 207 / .25),transparent 72%)}
 .glass{background:rgb(13 16 26 / .72);border:1px solid var(--panel-line);box-shadow:0 30px 90px -30px rgb(0 0 0 / .8),inset 0 1px 0 rgb(255 255 255 / .06)}
 @supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))){.glass{background:rgb(13 16 26 / .55)}}
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){.story-sticky{align-items:flex-end;padding-top:0;padding-bottom:max(28px,5svh);background:radial-gradient(70% 40% at 50% 68%,rgb(79 127 207 / .22),transparent 72%)}}
+@media (max-width:760px){@supports ((backdrop-filter:blur(20px)) or (-webkit-backdrop-filter:blur(20px))){.glass{background:rgb(13 16 26 / .4);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}}}
 .glass .kick{font-family:var(--mono);font-size:12px;letter-spacing:.12em;background:var(--aurora);-webkit-background-clip:text;background-clip:text}
 .glass .ai-line{margin-top:16px;padding-top:14px;border-top:1px dashed rgb(122 162 255 / .2);font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--cyan)!important;line-height:1.6!important}
 .pearl{box-shadow:0 0 120px -10px rgb(122 162 255 / .55),0 40px 90px -36px rgb(79 127 207 / .5)}
@@ -736,6 +738,7 @@ body{background:#03040a}
 .v-reticle{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;opacity:.0;transition:opacity .4s}
 .v-reticle::before,.v-reticle::after{content:"";position:absolute;background:rgb(122 162 255 / .6)}
 .v-reticle::before{left:8.5px;top:0;width:1px;height:18px}.v-reticle::after{top:8.5px;left:0;height:1px;width:18px}
+@media (max-width:1180px){.vr-read{display:none}}
 @media (max-width:734px){.vr-read,.v-reticle{display:none}.vc{width:18px;height:18px}.vc.tl,.vc.tr{top:calc(64px + env(safe-area-inset-top,0px))}.vc.tl,.vc.bl{left:8px}.vc.tr,.vc.br{right:8px}.vc.bl,.vc.br{bottom:8px}}
 /* 첫 화면 3D 시차 */
 .hero > .band-in{transform:perspective(1200px) rotateX(var(--hx,0deg)) rotateY(var(--hy,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
