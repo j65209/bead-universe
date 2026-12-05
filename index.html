@@ -852,16 +852,16 @@ body{background:#03040a}
     <div class="cs-hero">
       <div class="cs-copy">
         <p class="mod">Flagship Agent · CS</p>
-        <h3>고객의 질문이 도착하는 순간,<br><span class="aurora">답은 이미 준비되어 있습니다.</span></h3>
-        <p>일곱 브랜드의 상담 창구를 하나로 모으고, 자체 개발한 CS 에이전트가 가장 알맞은 답변을 먼저 준비합니다. 대화가 쌓일수록 브랜드마다의 말투와 기준을 더 깊이 익히고, 마지막 한 줄은 담당자가 확인해 정성껏 전합니다.</p>
+        <h3>저희는 CS 직원이 없습니다.<br><span class="aurora">CS 에이전트가 모든 일을 합니다.</span></h3>
+        <p>일곱 브랜드의 상담 창구를 하나로 모아, 자체 개발한 CS 에이전트가 고객 문의 응대부터 주문·배송 안내, 교환·반품, 리뷰 관리까지 CS의 모든 일을 처음부터 끝까지 맡습니다. 대화가 쌓일수록 브랜드마다의 말투와 기준을 더 깊이 익혀 갑니다.</p>
         <ul class="cs-pts">
           <li><b>7</b><span>브랜드 상담 창구 통합</span></li>
-          <li><b>24/7</b><span>언제든 응대 준비</span></li>
-          <li><b>∞</b><span>대화마다 성장하는 AI</span></li>
+          <li><b>24/7</b><span>쉬지 않는 응대</span></li>
+          <li><b>0</b><span>CS 전담 직원</span></li>
         </ul>
       </div>
-      <div class="pane hud cs-pane"><div class="pane-bar"><i></i><i></i><i></i><span>cs.agent · 상담 초안</span><em><span class="live"></span>AI</em></div>
-        <div class="pb"><div class="pb-k"><span>BRAND CHANNELS · 7</span><span>담당자 확인 후 발송</span></div><div class="chat" id="chat"></div></div></div>
+      <div class="pane hud cs-pane"><div class="pane-bar"><i></i><i></i><i></i><span>cs.agent · 실시간 상담</span><em><span class="live"></span>AI</em></div>
+        <div class="pb"><div class="pb-k"><span>BRAND CHANNELS · 7</span><span>AI 자동 응대</span></div><div class="chat" id="chat"></div></div></div>
     </div>
 
     <div class="flow">
@@ -1534,8 +1534,8 @@ body{background:#03040a}
     const stepChat = () => {
       if (chatBusy) return; chatBusy = true;
       const [q, a] = CONV[ci++ % CONV.length];
-      chatEl.innerHTML = `<div class="bub q">${q}</div><div class="bub a"><small>AI 초안 · 별이</small><span class="typing"><i></i><i></i><i></i></span></div>`;
-      setTimeout(() => { const b = chatEl.querySelector('.bub.a'); if (b) b.innerHTML = `<small>AI 초안 · 별이</small>${a}`; chatBusy = false; }, 1400);
+      chatEl.innerHTML = `<div class="bub q">${q}</div><div class="bub a"><small>CS 에이전트 · 별이</small><span class="typing"><i></i><i></i><i></i></span></div>`;
+      setTimeout(() => { const b = chatEl.querySelector('.bub.a'); if (b) b.innerHTML = `<small>CS 에이전트 · 별이</small>${a}`; chatBusy = false; }, 1400);
     };
     stepChat();
 
