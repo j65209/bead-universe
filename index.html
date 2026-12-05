@@ -692,6 +692,21 @@ body{background:#05060a;color:var(--ink)}
 <style>
 /* v3: CS 스포트라이트 · 상태 표 */
 .sp12{grid-column:1/-1}
+/* 인플루언서 시딩 · 반복 업무 */
+.funnel{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.funnel li{position:relative;padding:10px 4px 9px;border:1px solid rgb(255 255 255 / .08);border-radius:10px;background:rgb(255 255 255 / .02);text-align:center;font-size:12px;color:#9aa3b5;transition:border-color .4s,color .4s,background .4s}
+.funnel li small{display:block;margin-bottom:3px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:#5d667a}
+.funnel li.on{border-color:rgb(122 162 255 / .55);background:rgb(122 162 255 / .1);color:#e6ebf7}
+.funnel li.on small{color:var(--cyan)}
+.stream.sm{height:150px}
+.routine{list-style:none;margin:0;padding:0;font-size:13px}
+.routine li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgb(255 255 255 / .06)}
+.routine li:last-child{border-bottom:0}
+.routine .d{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158}
+.routine b{font-weight:560;color:#dfe4ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.routine .cd{font-family:var(--mono);font-size:11.5px;color:#6b7488;min-width:52px;text-align:right}
+.routine li.just .cd{color:var(--cyan)}
+@media (max-width:420px){.funnel li{font-size:11px;padding-inline:2px}}
 .jobs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 .jobs2 li{grid-template-columns:10px minmax(0,1fr) auto}
 .jobs2 li:nth-last-child(2){border-bottom:0}
@@ -771,6 +786,8 @@ body{background:#03040a}
 .flow-k{font-family:var(--mono)}
 .vr-floor,.vr-sky,.vr::after{display:none}
 .hero .mark img{width:min(72vw,560px)}
+.hero .hero-live{margin-bottom:clamp(44px,6.5vw,80px)}
+@media (max-width:1000px){.sys-grid .seed-p{grid-column:1/-1}}
 /* 경계선 부드럽게: 섹션 사이 이음새가 안 보이게 */
 .work{margin-top:0}
 .foot{background:linear-gradient(180deg,transparent,#020308 40%)}
@@ -893,6 +910,12 @@ body{background:#03040a}
         <div class="pb"><div class="pb-k"><span>FORECAST</span><span>AI 예측</span></div><div class="bars" id="reorder"></div></div></div>
       <div class="pane hud sp4"><div class="pane-bar"><i></i><i></i><i></i><span>ads.monitor · 광고 효율</span><em>AUTO</em></div>
         <div class="pb"><div class="pb-k"><span>META ADS</span><span>성과 자동 분석</span></div><div class="bars" id="ads"></div></div></div>
+      <div class="pane hud sp5"><div class="pane-bar"><i></i><i></i><i></i><span>routine · 반복 업무 자동화</span><em><span class="live"></span>AUTO</em></div>
+        <div class="pb"><div class="pb-k"><span>ROUTINE</span><span>마지막 실행</span></div><ul class="routine" id="routine"></ul></div></div>
+      <div class="pane hud sp7 seed-p"><div class="pane-bar"><i></i><i></i><i></i><span>seeding · 인플루언서 시딩</span><em><span class="live"></span>AUTO</em></div>
+        <div class="pb"><div class="pb-k"><span>SEEDING FLOW</span><span>제안부터 성과 집계까지 자동</span></div>
+          <ol class="funnel" id="funnel"><li><small>01</small>후보 선별</li><li><small>02</small>제안 발송</li><li><small>03</small>수락 확인</li><li><small>04</small>샘플 출고</li><li><small>05</small>게시 확인</li></ol>
+          <ol class="stream sm" id="seed"></ol></div></div>
       <div class="pane hud sp12"><div class="pane-bar"><i></i><i></i><i></i><span>operations · 자동화 가동 현황</span><em><span class="live"></span>RUNNING</em></div>
         <div class="pb"><div class="pb-k"><span>PROCESS</span><span>상태</span></div><ul class="jobs2" id="jobs2"></ul></div></div>
     </div>
@@ -1380,7 +1403,7 @@ body{background:#03040a}
     ['노아','엠디1팀','#2dd4bf','파트너 정산 관리'],
     ['자스민','엠디2팀','#a3e635','매출 리포트'],
     ['오스카','엠디2팀','#a3e635','광고 성과 정리'],
-    ['루나','플랫폼광고팀','#fb7185','시장 지표 업데이트'],
+    ['루나','플랫폼광고팀','#fb7185','인플루언서 시딩'],
     ['릴리','리포트팀','#22d3ee','플랫폼 데일리 브리핑'],
     ['아이비','기획팀','#f472b6','판매 트렌드 분석'],
     ['소라','기획팀','#f472b6','크리에이티브 인사이트'],
@@ -1512,6 +1535,32 @@ body{background:#03040a}
     };
     for (let i = 0; i < 8; i++) pushErp();
 
+    // 인플루언서 시딩: 단계 표시 + 진행 기록 (계정명은 가림)
+    const seedEl = document.getElementById('seed'), funEl = document.getElementById('funnel');
+    const funLis = Array.from(funEl.children);
+    const HANDLE = ['so','mi','da','ha','yu','je','ro','ki','na','se','lu','bo'], TAIL = ['_daily','.log','_mood','ry','_note','_film','.day','_ootd'];
+    const handle = () => `@${HANDLE[Math.floor(rnd(0, HANDLE.length))]}***${TAIL[Math.floor(rnd(0, TAIL.length))]}`;
+    const SEED = [[0, '후보 선별 · 브랜드 무드 일치'], [1, '협업 제안 메시지 발송'], [2, '수락 · 배송 정보 접수'], [3, '샘플 출고 · 송장 등록'], [3, '배송 시작 안내 발송'], [4, '게시물 업로드 확인'], [4, '성과 수집 시작']];
+    let sIdx = 0;
+    const pushSeed = () => {
+      const [stage, msg] = SEED[sIdx++ % SEED.length];
+      funLis.forEach((li, i) => li.classList.toggle('on', i === stage));
+      const li = document.createElement('li'); li.innerHTML = `<span>${handle()}</span><span>${msg}</span>`;
+      seedEl.append(li); while (seedEl.children.length > 7) seedEl.firstElementChild.remove();
+    };
+    for (let i = 0; i < 5; i++) pushSeed();
+
+    // 반복 업무 자동화: 마지막 실행 시각만 표시
+    const ROUT = ['주문 수집', '송장 등록', '배송 알림 발송', '리뷰 답글 작성', '교환·반품 접수', 'SNS 예약 게시', '정산 대사', '세금계산서 발행'];
+    const routEl = document.getElementById('routine');
+    const rAgo = ROUT.map(() => Math.floor(rnd(5, 600)));
+    routEl.innerHTML = ROUT.map(n => `<li><span class="d"></span><b>${n}</b><span class="cd"></span></li>`).join('');
+    const rLis = Array.from(routEl.children);
+    const fmtAgo = s => s < 5 ? '방금' : s < 60 ? `${s}초 전` : `${Math.floor(s / 60)}분 전`;
+    const drawRout = () => rLis.forEach((li, i) => { li.lastElementChild.textContent = fmtAgo(rAgo[i]); li.classList.toggle('just', rAgo[i] < 5); });
+    const stepRout = () => { for (let i = 0; i < rAgo.length; i++) rAgo[i] += 1; if (Math.random() < .35) rAgo[Math.floor(rnd(0, rAgo.length))] = 0; drawRout(); };
+    drawRout();
+
     // 리오더 경보 · 광고 효율 막대
     const reEl = document.getElementById('reorder');
     reEl.innerHTML = ITEMS.slice(0, 4).map(([n], i) => `<div class="bar-r${i < 2 ? ' warn' : ''}"><b>${n}</b>${i < 2 ? '<span class="tag-w">준비 필요</span>' : '<span class="mask">D-▒▒</span>'}<span class="track2"><i></i></span></div>`).join('');
@@ -1540,7 +1589,7 @@ body{background:#03040a}
     stepChat();
 
     // 자동화 가동 현황: 상태만 보여 줌 (주기는 비공개)
-    const JOBS = ['매출 데이터 동기화', '재고 동기화', '파트너 데이터 업데이트', '광고 성과 분석', '재고 예측', '시장 지표 업데이트', '트렌드 리서치', '데일리 브리핑'];
+    const JOBS = ['인플루언서 시딩', '주문 수집 · 송장 등록', '매출 데이터 동기화', '재고 동기화', '파트너 데이터 업데이트', '광고 성과 분석', '재고 예측', '시장 지표 업데이트', '트렌드 리서치', '데일리 브리핑'];
     const jobsEl = document.getElementById('jobs2');
     jobsEl.innerHTML = JOBS.map(n => `<li><span class="d"></span><b>${n}</b><span class="cd">대기</span></li>`).join('');
     const cds = Array.from(jobsEl.querySelectorAll('li'));
@@ -1559,14 +1608,16 @@ body{background:#03040a}
     tickJobs(); setInterval(tickJobs, 1000);
 
     // 화면에 보일 때만 움직임
-    let t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+    let t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0;
     const run = on => {
-      [t1, t2, t3, t4].forEach(clearInterval);
+      [t1, t2, t3, t4, t5, t6].forEach(clearInterval);
       if (!on || reduce.matches || document.hidden) return;
       t1 = setInterval(() => { stepSales(); drawSales(); if (Math.random() < .25) lastSync = Date.now(); }, 1200);
       t2 = setInterval(stepRank, 3600);
       t3 = setInterval(() => { pushErp(); }, 1500);
       t4 = setInterval(stepBars, 5200);
+      t5 = setInterval(pushSeed, 2300);
+      t6 = setInterval(stepRout, 1000);
     };
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { live = e.isIntersecting; run(live); }).observe(sysRoot);
     const csBox = document.querySelector('.cs-hero');
