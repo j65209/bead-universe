@@ -20,14 +20,14 @@
 |---|---|---|
 | `beaduniverse.kr` | 회사 소개 (공홈) | 이 레포 `index.html` |
 | `/office/` | 오피스앱 | `j65209/beaduniverse` |
-| `/office/erp/` · `/office/mdsheet/` · `/office/voc/` · `/office/seeding/` · `/office/feed/` · `/office/igpost/` · `/office/regram/` · `/office/igdm/` · `/office/adlib/` · `/office/ssad/` · `/office/review/` · `/office/badreview/` · `/office/store/` · `/office/meeting/` · `/office/weekly/` · `/office/studio/` · `/office/mailer/` · `/office/models/` · `/office/mileage/` · `/office/trip/` · `/office/realty/` · `/office/bagrank/` · `/office/sns/` · `/office/styling/` · `/office/reviewcheck/` · `/office/workshop/` · `/office/gonggu/` | 오피스 화면 하나씩 (ERP전산팀 · MD팀 시트 · VOC · 시딩 마스터 · 피드 시뮬레이터 · 인스타 업로드 · 리그램 에이전트 · 인스타 DM · 리그램 · 주얼리 광고 라이브러리 · 스마트스토어 광고분석 · 1점 리뷰 관리 · 악성 리뷰 감지기 · 직원 할인 스토어 · 마케팅 회의록 · 주간 회의록 · 광고 스튜디오 · 메일 발송 · 모델 지원자 · 마일리지 · 크리스마스 여행 · 부동산 분석 · 가방 · 잡화 브랜드 순위 · 꿀꿀집 · 공홈 스타일링 · 워크샵 브리핑 · 공구 셀러 리스트) | `j65209/beaduniverse` 의 같은 폴더 |
+| `/office/erp/` · `/office/mdsheet/` · `/office/voc/` · `/office/seeding/` · `/office/feed/` · `/office/igpost/` · `/office/regram/` · `/office/igdm/` · `/office/adlib/` · `/office/ssad/` · `/office/review/` · `/office/badreview/` · `/office/store/` · `/office/meeting/` · `/office/weekly/` · `/office/studio/` · `/office/mailer/` · `/office/models/` · `/office/mileage/` · `/office/trip/` · `/office/realty/` · `/office/bagrank/` · `/office/sns/` · `/office/styling/` · `/office/reviewcheck/` · `/office/workshop/` · `/office/gonggu/` · `/office/famsale/` | 오피스 화면 하나씩 (ERP전산팀 · MD팀 시트 · VOC · 시딩 마스터 · 피드 시뮬레이터 · 인스타 업로드 · 리그램 에이전트 · 인스타 DM · 리그램 · 주얼리 광고 라이브러리 · 스마트스토어 광고분석 · 1점 리뷰 관리 · 악성 리뷰 감지기 · 직원 할인 스토어 · 마케팅 회의록 · 주간 회의록 · 광고 스튜디오 · 메일 발송 · 모델 지원자 · 마일리지 · 크리스마스 여행 · 부동산 분석 · 가방 · 잡화 브랜드 순위 · 꿀꿀집 · 공홈 스타일링 · 워크샵 브리핑 · 공구 셀러 리스트 · 패밀리세일 모음) | `j65209/beaduniverse` 의 같은 폴더 |
 | `/office/ad/` · `/office/ad/demo/` | **공홈 `/#ai` 로 넘겨 줌** (2026-12-05 정리 — 실제 사내 화면 캡처 · PIN 없는 체험판에 상품명이 보여서 내림. 소개는 공홈 AI 섹션이 대신함) | 이 레포 |
 | `/office/agents.html` · `/office/meta-ads/report.html` | 에이전트 오피스 · 광고 리포트 | 이 레포 · `j65209/beaduniverse` |
 | `/insta/` | 릴스 메이커 | `j65209/brightbeed-insta` (`data-app`) |
 | `/coferry/` | 코페리 디자인센터 | `j65209/coferry` (`data-app`) |
 | `/brightbeed/` | 브라이트비드 공구 → **brightbeed.kr 로 넘겨 줌** (고객용 브랜드 주소가 본 주소) | `j65209/brightbeed-catalog` |
 | `/miles/` | 마일리지 항공권 **친구 전용 보기** (PIN 없음, 링크 `#k=` 글자를 서버 함수 `mile-share` 가 확인 · 끊기 = Supabase `mile_share_links.active` false) | 이 레포 `miles/index.html` — 본체를 고치면 `node scripts/build-miles.mjs <mileage/index.html>` 다시 |
-| `/famsale/` | **패밀리세일 모음** (지인 공유용, PIN 없음 · 검색 제외) — 어미새 패밀리세일 · 입장코드 · 주력 상품 정리. 명품 병행 · 리셀은 넣지 않음(사장님 12-10) | 이 레포 `famsale/index.html` (자료 손으로 정리, 자동 갱신 없음) |
+| `/famsale/` | **패밀리세일 모음** (지인 공유용, PIN 없음 · 검색 제외) — 어미새 패밀리세일 · 입장코드 · 주력 상품 정리. 명품 병행 · 리셀은 넣지 않음(사장님 12-10) | 이 레포 `famsale/index.html` — 맥미니 `~/server/famsale` 가 매일 07:30 뒤 취합(어미새 → 클로드 정리)해 이 폴더를 고쳐 push |
 | `/stock/` | 재고 시스템 → **brightbeed-stock.vercel.app 으로 넘겨 줌** (Next.js 앱이라 입구로 못 띄움) | `j65209/brightbeed-stock` |
 
 - 새 화면 입구 = `office/<폴더>/index.html` 복사 후 `<title>` · `data-page` 만 바꿈. 오피스 밖 사이트는 `data-app="https://j65209.github.io/<레포>/"` 추가.
