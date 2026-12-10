@@ -27,6 +27,7 @@
 | `/coferry/` | 코페리 디자인센터 | `j65209/coferry` (`data-app`) |
 | `/brightbeed/` | 브라이트비드 공구 → **brightbeed.kr 로 넘겨 줌** (고객용 브랜드 주소가 본 주소) | `j65209/brightbeed-catalog` |
 | `/miles/` | 마일리지 항공권 **친구 전용 보기** (PIN 없음, 링크 `#k=` 글자를 서버 함수 `mile-share` 가 확인 · 끊기 = Supabase `mile_share_links.active` false) | 이 레포 `miles/index.html` — 본체를 고치면 `node scripts/build-miles.mjs <mileage/index.html>` 다시 |
+| `/famsale/` | **패밀리세일 모음** (지인 공유용, PIN 없음 · 검색 제외) — 어미새 패밀리세일 · 입장코드 · 주력 상품 정리. 명품 병행 · 리셀은 넣지 않음(사장님 12-10) | 이 레포 `famsale/index.html` (자료 손으로 정리, 자동 갱신 없음) |
 | `/stock/` | 재고 시스템 → **brightbeed-stock.vercel.app 으로 넘겨 줌** (Next.js 앱이라 입구로 못 띄움) | `j65209/brightbeed-stock` |
 
 - 새 화면 입구 = `office/<폴더>/index.html` 복사 후 `<title>` · `data-page` 만 바꿈. 오피스 밖 사이트는 `data-app="https://j65209.github.io/<레포>/"` 추가.
