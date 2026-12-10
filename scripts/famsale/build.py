@@ -1,6 +1,6 @@
 import json, sys, datetime, html
 SRC, OUT = sys.argv[1], sys.argv[2]
-d = json.load(open(SRC))
+d = json.load(sys.stdin if SRC == '-' else open(SRC))
 now = datetime.datetime.now().strftime('%m월 %d일 %H:%M')
 data = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
 page = r'''<!DOCTYPE html>
@@ -12,6 +12,7 @@ page = r'''<!DOCTYPE html>
 <meta property="og:title" content="패밀리세일 모음 · 입장코드">
 <meta property="og:description" content="지금 열려 있는 패밀리세일 · 입장코드 · 주력 상품 한눈에">
 <meta property="og:image" content="https://beaduniverse.kr/og-symbol.png">
+<meta property="og:url" content="https://beaduniverse.kr/famsale/">
 <style>
 :root{--bg:#f5f4f0;--card:#fff;--ink:#141414;--mute:#6b6b6b;--line:#e6e4de;--live:#0a7d4f;--liveb:#e3f4ec;--warn:#b25d00;--warnb:#fdf0dc;--dead:#a32020;--deadb:#fbe6e6;--acc:#141414}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
